@@ -89,7 +89,6 @@ synthetic:
 
   m2w_slsn:
     conditioned_on_real: false
-    intensity_range: [-1000, 1000]
     images:     preprocessed/M2W/Synth/images
     nod_masks:  preprocessed/M2W/Synth/nodmask
     lung_masks: preprocessed/M2W/Synth/lungmask
