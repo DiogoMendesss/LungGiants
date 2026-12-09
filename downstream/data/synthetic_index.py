@@ -1,25 +1,10 @@
 """Resolve generated CTs to the masks belonging to their case IDs."""
 
+import math
 from pathlib import Path
 
-from data.dataset_index import index_folder
-from tasks import mask_keys
-
-
-def index_mask_folders(root, folders):
-    """Merge one or more mask directories without ambiguous case IDs."""
-    if isinstance(folders, str):
-        folders = [folders]
-    if not isinstance(folders, list) or not folders:
-        raise ValueError("Mask folders must be a path or a nonempty list of paths.")
-    merged = {}
-    for folder in folders:
-        entries = index_folder(root / folder)
-        duplicates = merged.keys() & entries.keys()
-        if duplicates:
-            raise ValueError(f"Duplicate mask IDs across folders: {sorted(duplicates)[:10]}")
-        merged.update(entries)
-    return merged
+from data.dataset_index import index_folders
+from tasks import configured_lung_mask_key, mask_keys
 
 
 def build_synthetic_cases(root, name, settings, selected_ids, images, classes,
@@ -27,8 +12,8 @@ def build_synthetic_cases(root, name, settings, selected_ids, images, classes,
     """Load paths for the selected IDs; extra conditioning masks are permitted."""
     root = Path(root)
     masks = {
-        key: index_mask_folders(root, settings[f"{key}s"])
-        for key in mask_keys(classes)
+        key: index_folders(root, settings[f"{key}s"], kind="mask")
+        for key in mask_keys(classes, configured_lung_mask_key(settings))
     }
     for key, paths in {"image": images, **masks}.items():
         missing = sorted(set(selected_ids) - paths.keys())
@@ -36,6 +21,15 @@ def build_synthetic_cases(root, name, settings, selected_ids, images, classes,
             raise ValueError(
                 f"{name}: missing {key} for {len(missing)} selected cases: {missing[:10]}"
             )
+    intensity = {}
+    if "intensity_range" in settings:
+        bounds = settings["intensity_range"]
+        if (not isinstance(bounds, list) or len(bounds) != 2
+                or any(type(bound) not in (int, float) or not math.isfinite(bound)
+                       for bound in bounds) or bounds[0] >= bounds[1]):
+            raise ValueError(f"{name}: intensity_range must contain two increasing finite bounds.")
+        intensity["intensity_range"] = bounds
+
     conditioned = settings["conditioned_on_real"]
     records = []
     for case_id in sorted(selected_ids):
@@ -50,6 +44,7 @@ def build_synthetic_cases(root, name, settings, selected_ids, images, classes,
             "source_patient_id": case_id if conditioned else "",
             "source_dataset": real_train[case_id]["dataset"] if conditioned else "",
             "image": images[case_id],
+            **intensity,
             **{key: paths[case_id] for key, paths in masks.items()},
         })
     return records

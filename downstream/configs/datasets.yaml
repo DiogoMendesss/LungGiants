@@ -62,3 +62,36 @@ synthetic:
     ts_masks:
       - preprocessed/train/LIDC_IDRI/ts_out
       - preprocessed/train/LNDb/ts_out
+
+  maisi_m2w_rlsn:
+    conditioned_on_real: false
+    images:    preprocessed/MAISI/results_m2w_real_mask_synth_nod/images
+    nod_masks: preprocessed/M2W/RealLung_SynthNodule/nodmask
+    ts_masks:  preprocessed/MAISI/results_m2w_real_mask_synth_nod/ts_out
+
+  m2w_rlrn:
+    conditioned_on_real: true
+    images: preprocessed/M2W/Real/images
+    nod_masks:
+      - preprocessed/train/LIDC_IDRI/nodulemask
+      - preprocessed/train/LNDb/nodulemask
+    ts_masks:
+      - preprocessed/train/LIDC_IDRI/ts_out
+      - preprocessed/train/LNDb/ts_out
+
+  m2w_rlsn:
+    conditioned_on_real: false
+    images: #TODO: convert npy to nifti
+    nod_masks:
+    ts_masks:
+      - preprocessed/train/LIDC_IDRI/ts_out
+      - preprocessed/train/LNDb/ts_out
+
+  m2w_slsn:
+    conditioned_on_real: false
+    intensity_range: [-1000, 1000]
+    images:     preprocessed/M2W/Synth/images
+    nod_masks:  preprocessed/M2W/Synth/nodmask
+    lung_masks: preprocessed/M2W/Synth/lungmask
+
+  

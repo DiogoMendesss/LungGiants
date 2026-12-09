@@ -67,10 +67,11 @@ def test_label_priority_and_all_lobe_ids():
     assert binary["label"].dtype == torch.float32
 
 
-@pytest.mark.parametrize("key", ["image", "nod_mask", "ts_mask"])
+@pytest.mark.parametrize("key", ["image", "nod_mask", "ts_mask", "lung_mask"])
 def test_geometry_rejects_incorrect_shapes(key):
+    lung_key = "lung_mask" if key == "lung_mask" else "ts_mask"
     data = {name: MetaTensor(torch.zeros((1, 4, 4, 4)))
-            for name in ("image", "nod_mask", "ts_mask")}
+            for name in ("image", "nod_mask", lung_key)}
     data[key] = MetaTensor(torch.zeros((1, 3, 4, 4)))
     with pytest.raises(ValueError, match=key):
         CheckPairGeometryd((4, 4, 4), "lung+nodule")(data)

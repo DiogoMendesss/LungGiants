@@ -68,6 +68,11 @@ window and linearly mapped to [0, 1]. Both bounds must be finite and
 `in_min < in_max`. Rename `hu_min`/`hu_max` in custom configs to
 `in_min`/`in_max`; use 0 and 1 for already preprocessed volumes.
 
+A synthetic dataset can declare its own intensity window in
+`configs/datasets.yaml` using `intensity_range: [-1000, 1000]`. This overrides
+the training input range for that source. The `m2w_slsn` source uses this setting
+to mix its HU volumes with preprocessed real CTs.
+
 ## Real + synthetic training
 
 Validation and test always contain the complete, fixed **real-only** splits.
@@ -84,8 +89,8 @@ and 466 synthetic CTs; 100/50 gives 932 real and 466 synthetic CTs.
 
 For real-conditioned generators (`lungddpm`, `land`, `maisi_ct`):
 
-- Partial mixes summing to 100% select the real subset first, then use synthetic
-  versions of exactly the remaining training patients. No patient occurs as
+- With the default selection, partial mixes summing to 100% select the real
+  subset first, then use synthetic versions of exactly the remaining training patients. No patient occurs as
   both real and synthetic. For odd cohort sizes the synthetic count is the
   exact complement of the rounded real count.
 - When either percentage is 100%, real and synthetic subsets are selected
@@ -131,14 +136,53 @@ sbatch --job-name=train_real50_lungddpm50 train.sh \
   --experiment configs/experiments/real_50_lungddpm_50.yaml --classes lung+nodule
 ```
 
-Equivalent 50/50 configs are included for all four generators. To change the
-mix, copy one and edit its `name`, `real_percent`, and `synthetic_percent`.
+To change the mix, copy an experiment config and edit its `name`,
+`real_percent`, and `synthetic_percent`.
 For real-only runs, use `synthetic_percent: 0` and `synthetic_dataset: null`.
 The cohort stays fixed across epochs; the DataLoader shuffles all selected
 samples together, without enforcing per-batch proportions or oversampling.
 Each run saves `configs/selected_cases.json` with the exact train/val/test
 paths, unique `sample_id`, real/synthetic `source`, generator/dataset, and
 conditioning patient/dataset (empty for independently generated cases).
+
+### 50/50 training folds
+
+`R1` is the historical real subset selected with seed 42. `R2` is the
+rest of the real training pool. Every fold uses the same fixed real validation
+and test sets. The labels for synthetic halves depend on the source.
+
+| Synthetic source | Synthetic halves | Historical fold | Remaining folds |
+| --- | --- | --- | --- |
+| Patient-conditioned | `S1` uses `R1` patients' masks, `S2` uses `R2` patients' masks | `R1S2` | `R1S1 R2S1 R2S2` |
+| Independently generated | `S1` and `S2` are consecutive chunks of the same seeded shuffle | `R1S1` | `R1S2 R2S1 R2S2` |
+
+For patient-conditioned sources, `R1S1` and `R2S2` include both versions of
+each selected patient. `R1S2` and `R2S1` use disjoint patient groups.
+Independent sources need enough cases for both chunks when you request
+`S2`. Each chunk has the same size as a real half, with surplus cases left
+out. Additional folds require an even real training pool to keep the counts equal.
+
+Set `FOLDS` in `train.sh` to the combinations you want to run, then submit
+the 50/50 experiment. Each fold starts a new Python process on the same GPU
+and creates its own W&B run. The job time limit covers all folds and reports.
+An empty list runs the selected experiment once, using its historical fold
+for a 50/50 mix.
+
+```bash
+# With FOLDS=(R1S1 R2S1 R2S2) in train.sh
+sbatch --job-name=train_land_folds train.sh \
+  --experiment configs/experiments/real_50_land_50.yaml
+
+# Inspect one fold without training
+python -m data.experiment_data --experiment configs/experiments/real_50_land_50.yaml \
+  --classes lung+nodule --fold R1S1 --manifest selected_cases.json
+```
+
+A direct `python train.py` invocation also accepts a single `--fold`. New
+50/50 checkpoints appear under `runs_<classes>/<experiment>/<fold>/checkpoints/`.
+If the fold directory already exists, the next run uses `<fold>_2`, then
+`<fold>_3`. The W&B name uses the same suffix and the effective training
+config records the fold.
 
 Run selection and loading regressions with:
 
@@ -185,7 +229,8 @@ input file in `configs/training_source.yaml`. W&B run names include the task.
 ## Post-training report
 
 A successful full run reloads the selected checkpoint and writes artifacts to
-`<output_dir>_<classes>/<experiment>/<timestamp>/report/`:
+`<output_dir>_<classes>/<experiment>/<run>/report/`. The run directory uses
+the fold name for a 50/50 mix and a timestamp for other experiments.
 
 - `report.png`: global training/validation loss curves, nodule validation loss,
   class metric table, and the best/worst nodule examples. This is the only PNG

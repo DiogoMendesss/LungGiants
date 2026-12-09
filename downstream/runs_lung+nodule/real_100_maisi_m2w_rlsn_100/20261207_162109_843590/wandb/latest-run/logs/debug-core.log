@@ -1,0 +1,19 @@
+{"time":"2026-12-07T16:21:23.293999425Z","level":"INFO","msg":"main: starting server","port-filename":"/tmp/tmpg6406mb3/port-669465.txt","pid":669465,"detached":false,"idle-timeout":600000000000,"log-level":0,"disable-analytics":false,"shutdown-on-parent-exit":false,"enable-dcgm-profiling":false}
+{"time":"2026-12-07T16:21:23.295562252Z","level":"INFO","msg":"server: will exit if parent process dies","ppid":669465}
+{"time":"2026-12-07T16:21:23.295518973Z","level":"INFO","msg":"server: accepting connections","addr":{"Name":"/tmp/wandb-669465-669675-1213155808/socket","Net":"unix"}}
+{"time":"2026-12-07T16:21:23.432734472Z","level":"INFO","msg":"connection: ManageConnectionData: new connection created","id":"1(@)"}
+{"time":"2026-12-07T16:21:25.016670614Z","level":"INFO","msg":"handleInformInit: received","streamId":"3tv97h8o","id":"1(@)"}
+{"time":"2026-12-07T16:21:25.07841527Z","level":"INFO","msg":"handleInformInit: stream started","streamId":"3tv97h8o","id":"1(@)"}
+{"time":"2026-12-07T16:21:31.744355189Z","level":"INFO","msg":"connection: cancelling request","id":"1(@)","requestId":"4tbb2mch5t9m"}
+{"time":"2026-12-08T03:23:28.593750087Z","level":"ERROR","msg":"analytics: failed to send telemetry to backend proxy","error":"failed to upload metrics: reader collect and export timeout: retry-able request failure: body: too many concurrent telemetry requests"}
+{"time":"2026-12-08T03:23:28.595848115Z","level":"ERROR","msg":"analytics: failed to send telemetry to backend proxy","error":"failed to upload metrics: reader collect and export timeout: retry-able request failure: body: too many concurrent telemetry requests"}
+{"time":"2026-12-08T10:52:18.763063358Z","level":"INFO","msg":"handleInformTeardown: server teardown initiated","id":"1(@)"}
+{"time":"2026-12-08T10:52:18.763442182Z","level":"INFO","msg":"server: is shutting down"}
+{"time":"2026-12-08T10:52:18.763550595Z","level":"INFO","msg":"connection: closing","id":"1(@)"}
+{"time":"2026-12-08T10:52:18.763578282Z","level":"INFO","msg":"processOutgoingData: finished","id":"1(@)"}
+{"time":"2026-12-08T10:52:18.763664183Z","level":"INFO","msg":"connection: closed successfully","id":"1(@)"}
+{"time":"2026-12-08T10:52:18.763919364Z","level":"INFO","msg":"server: listener closed","addr":{"Name":"/tmp/wandb-669465-669675-1213155808/socket","Net":"unix"}}
+{"time":"2026-12-08T10:52:20.706714651Z","level":"INFO","msg":"handleInformTeardown: server shutdown complete","id":"1(@)"}
+{"time":"2026-12-08T10:52:20.763618303Z","level":"ERROR","msg":"connection: failed to shut down telemetry proxy","error":"shutdown errors: [failed to upload metrics: context deadline exceeded: retry-able request failure: body: too many concurrent telemetry requests context deadline exceeded]"}
+{"time":"2026-12-08T10:52:20.879660506Z","level":"INFO","msg":"connection: ManageConnectionData: connection closed","id":"1(@)"}
+{"time":"2026-12-08T10:52:20.879740217Z","level":"INFO","msg":"server: all connections closed"}

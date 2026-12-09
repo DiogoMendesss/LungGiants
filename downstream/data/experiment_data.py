@@ -8,9 +8,32 @@ from pathlib import Path
 
 import yaml
 
-from data.dataset_index import build_real_index, index_folder
+from data.dataset_index import build_real_index, index_folders
 from data.synthetic_index import build_synthetic_cases
 from tasks import CLASS_CHOICES
+
+
+FOLDS = ("R1S1", "R1S2", "R2S1", "R2S2")
+
+
+def resolve_fold(fold, settings, datasets):
+    """Use the historical mix when a 50/50 fold is unspecified."""
+    name = settings["synthetic_dataset"]
+    is_50_50 = (
+        settings["real_percent"] == settings["synthetic_percent"] == 50
+        and name != "real" and name in datasets.get("synthetic", {})
+    )
+    if not is_50_50:
+        if fold is not None:
+            raise ValueError("--fold requires a 50/50 real + synthetic experiment.")
+        return None
+
+    if fold is None:
+        conditioned = datasets["synthetic"][name].get("conditioned_on_real")
+        return "R1S2" if conditioned else "R1S1"
+    if fold not in FOLDS:
+        raise ValueError(f"Unknown fold {fold!r}. Choose from {', '.join(FOLDS)}.")
+    return fold
 
 
 def select_real_cases(cases, percent, seed):
@@ -73,13 +96,15 @@ def real_record(case):
 
 
 def select_synthetic_ids(index, real_cases, settings, real_percent, synthetic_percent,
-                         images, seed):
+                         images, seed, *, conditioning_cases=None, synthetic_half=1):
     """Select conditioning patients, or independently generated case IDs."""
     if settings["conditioned_on_real"]:
         known_ids = {case["patient_id"] for cases in index.values() for case in cases}
         unknown = sorted(images.keys() - known_ids)
         if unknown:
             raise ValueError(f"Unknown synthetic conditioning patient IDs: {unknown[:10]}")
+        if conditioning_cases is not None:
+            return [case["patient_id"] for case in conditioning_cases]
         if 0 < real_percent < 100 and 0 < synthetic_percent < 100:
             if not math.isclose(real_percent + synthetic_percent, 100, abs_tol=1e-9):
                 raise ValueError(
@@ -95,11 +120,13 @@ def select_synthetic_ids(index, real_cases, settings, real_percent, synthetic_pe
         )]
 
     count = int(len(index["train"]) * synthetic_percent / 100 + 0.5)
-    if count > len(images):
-        raise ValueError(f"Requested {count} independent synthetic cases, only {len(images)} available.")
+    start = (synthetic_half - 1) * count
+    stop = start + count
+    if stop > len(images):
+        raise ValueError(f"Requested {stop} independent synthetic cases, only {len(images)} available.")
     ids = sorted(images)
     random.Random(seed).shuffle(ids)
-    return ids[:count]
+    return ids[start:stop]
 
 
 def save_case_manifest(path, case_lists):
@@ -114,6 +141,8 @@ def build_experiment_data(
     experiment_config,
     split_path="configs/splits/real_split.json",
     classes="nodule",
+    *,
+    fold=None,
 ):
     """Return train, validation, and test case lists."""
     with open(experiment_config) as file:
@@ -136,32 +165,42 @@ def build_experiment_data(
     if synthetic_percent > 0 and name != "real" and name not in datasets.get("synthetic", {}):
         raise ValueError(f"Choose a configured synthetic_dataset, got {name!r}.")
 
+    fold = resolve_fold(fold, settings, datasets)
     index = build_real_index(datasets_config, split_path, classes=classes)
+    seed = datasets["split"]["seed"]
 
-    # Reuse the configured seed for reproducible subset selection.
-    train_cases = select_real_cases(
-        cases=index["train"],
-        percent=real_percent,
-        seed=datasets["split"]["seed"],
-    )
+    # Reuse the configured seed and selection to reproduce R1.
+    train_cases = select_real_cases(index["train"], real_percent, seed)
+    conditioning_cases = None
+    synthetic_half = 1
+    if fold is not None:
+        if len(index["train"]) % 2 and fold != resolve_fold(None, settings, datasets):
+            raise ValueError("Equal 50/50 folds require an even real training pool.")
+        r1_ids = {case["patient_id"] for case in train_cases}
+        real_halves = {
+            "1": train_cases,
+            "2": [case for case in index["train"] if case["patient_id"] not in r1_ids],
+        }
+        real_half, synthetic_half_label = fold[1], fold[3]
+        train_cases = real_halves[real_half]
+        conditioning_cases = real_halves[synthetic_half_label]
+        synthetic_half = int(synthetic_half_label)
 
     synthetic_cases = []
     if synthetic_percent > 0 and name == "real":
         # Repeat real training inputs without indexing generated data or held-out cases.
         synthetic_cases = [
             {**real_record(case), "sample_id": f"real_repeat/{case['patient_id']}"}
-            for case in select_real_cases(
-                index["train"], synthetic_percent, datasets["split"]["seed"],
-            )
+            for case in select_real_cases(index["train"], synthetic_percent, seed)
         ]
     elif synthetic_percent > 0:
         synthetic_settings = datasets["synthetic"][name]
         if not isinstance(synthetic_settings.get("conditioned_on_real"), bool):
             raise ValueError(f"{name}: conditioned_on_real must be true or false.")
-        images = index_folder(Path(datasets["root"]) / synthetic_settings["images"])
+        images = index_folders(Path(datasets["root"]), synthetic_settings["images"], kind="image")
         selected_ids = select_synthetic_ids(
             index, train_cases, synthetic_settings, real_percent, synthetic_percent,
-            images, datasets["split"]["seed"],
+            images, seed, conditioning_cases=conditioning_cases, synthetic_half=synthetic_half,
         )
         if selected_ids:
             synthetic_cases = build_synthetic_cases(
@@ -189,6 +228,7 @@ if __name__ == "__main__":
         default="configs/splits/real_split.json",
     )
     parser.add_argument("--classes", choices=CLASS_CHOICES, default="nodule")
+    parser.add_argument("--fold", choices=FOLDS, help="Training halves for a 50/50 experiment.")
     parser.add_argument("--manifest", help="Write the exact selected cases to this JSON file.")
     args = parser.parse_args()
 
@@ -197,6 +237,7 @@ if __name__ == "__main__":
         experiment_config=args.experiment,
         split_path=args.split,
         classes=args.classes,
+        fold=args.fold,
     )
 
     if args.manifest:

@@ -14,7 +14,7 @@ from monai.losses import DiceLoss
 from torch import nn
 
 from data.datamodule import NoduleDataModule
-from data.experiment_data import save_case_manifest
+from data.experiment_data import FOLDS, resolve_fold, save_case_manifest
 from models.segresnet import SegResNet
 from tasks import CLASS_CHOICES, class_ids, output_channels, predict_labels, validate_classes
 
@@ -151,6 +151,24 @@ def read_yaml(path):
         return yaml.safe_load(file)
 
 
+def create_run_directory(experiment_dir, fold):
+    if fold is None:
+        timestamp = datetime.now().strftime("%Y%m%d_%H%M%S_%f")
+        run_dir = experiment_dir / timestamp
+        run_dir.mkdir(parents=True, exist_ok=False)
+        return run_dir
+
+    run_dir = experiment_dir / fold
+    attempt = 2
+    while True:
+        try:
+            run_dir.mkdir(parents=True, exist_ok=False)
+            return run_dir
+        except FileExistsError:
+            run_dir = experiment_dir / f"{fold}_{attempt}"
+            attempt += 1
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
@@ -181,10 +199,18 @@ def main():
         "--classes", choices=CLASS_CHOICES, default=None,
         help="Segmentation task; overrides config.classes (default: nodule).",
     )
+    parser.add_argument("--fold", choices=FOLDS, help="Training halves for a 50/50 experiment.")
     args = parser.parse_args()
 
     config = read_yaml(args.config)
     experiment = read_yaml(args.experiment)
+    try:
+        fold = resolve_fold(args.fold, experiment["data"], read_yaml(args.datasets))
+    except ValueError as exc:
+        parser.error(str(exc))
+    if fold is not None:
+        config["fold"] = fold
+
     classes = validate_classes(args.classes or config.get("classes", "nodule"))
     config["classes"] = classes
     config["model"]["out_channels"] = output_channels(classes)
@@ -206,6 +232,7 @@ def main():
         experiment_config=args.experiment,
         split_path=args.split,
         classes=classes,
+        fold=fold,
         **config["data"],
     )
 
@@ -213,6 +240,8 @@ def main():
     datamodule.setup("fit")
 
     print(f"Experiment: {experiment['name']}")
+    if fold is not None:
+        print(f"Fold: {fold}")
     print(f"Classes: {classes}")
     print(f"Training cases: {len(datamodule.train_dataset)}")
     for source in ("real", "synthetic"):
@@ -230,13 +259,7 @@ def main():
     # Separate task outputs, then create a directory for this experiment/run.
     output_dir = Path(config["output_dir"])
     output_dir = output_dir.with_name(f"{output_dir.name}_{classes}")
-    timestamp = datetime.now().strftime("%Y%m%d_%H%M%S_%f")
-    run_dir = (
-        output_dir
-        / experiment["name"]
-        / timestamp
-    )
-    run_dir.mkdir(parents=True, exist_ok=False)
+    run_dir = create_run_directory(output_dir / experiment["name"], fold)
 
     # Preserve the exact configuration and patient split.
     config_dir = run_dir / "configs"
@@ -275,7 +298,8 @@ def main():
 
     wandb_logger = WandbLogger(
         project="LungGiants",
-        name=f"{experiment['name']}_{classes}_{timestamp}",
+        name=f"{experiment['name']}_{classes}_{run_dir.name}",
+        group=f"{experiment['name']}_{classes}" if fold is not None else None,
         save_dir=str(run_dir),
         log_model=False,
     )

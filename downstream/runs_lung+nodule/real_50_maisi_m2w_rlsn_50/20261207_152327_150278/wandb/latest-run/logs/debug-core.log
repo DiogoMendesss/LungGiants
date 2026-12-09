@@ -1,0 +1,18 @@
+{"time":"2026-12-07T15:23:35.005454436Z","level":"INFO","msg":"main: starting server","port-filename":"/tmp/tmpmartzl19/port-3841094.txt","pid":3841094,"detached":false,"idle-timeout":600000000000,"log-level":0,"disable-analytics":false,"shutdown-on-parent-exit":false,"enable-dcgm-profiling":false}
+{"time":"2026-12-07T15:23:35.008661048Z","level":"INFO","msg":"server: will exit if parent process dies","ppid":3841094}
+{"time":"2026-12-07T15:23:35.008602128Z","level":"INFO","msg":"server: accepting connections","addr":{"Name":"/tmp/wandb-3841094-3841304-818722166/socket","Net":"unix"}}
+{"time":"2026-12-07T15:23:35.177200081Z","level":"INFO","msg":"connection: ManageConnectionData: new connection created","id":"1(@)"}
+{"time":"2026-12-07T15:23:35.547134047Z","level":"INFO","msg":"handleInformInit: received","streamId":"e33n5zn8","id":"1(@)"}
+{"time":"2026-12-07T15:23:35.57150702Z","level":"INFO","msg":"handleInformInit: stream started","streamId":"e33n5zn8","id":"1(@)"}
+{"time":"2026-12-07T15:23:49.270244707Z","level":"INFO","msg":"connection: cancelling request","id":"1(@)","requestId":"1cegvlmo8j9k"}
+{"time":"2026-12-07T17:17:35.581555744Z","level":"ERROR","msg":"analytics: failed to send telemetry to backend proxy","error":"failed to upload metrics: Post \"https://api.wandb.ai/sdk/otel/v1/metrics\": read tcp 10.12.11.7:47344->34.8.250.101:443: read: connection reset by peer"}
+{"time":"2026-12-07T23:55:40.191457622Z","level":"ERROR","msg":"analytics: failed to send telemetry to backend proxy","error":"failed to upload metrics: reader collect and export timeout: retry-able request failure: body: too many concurrent telemetry requests"}
+{"time":"2026-12-08T00:20:07.214173365Z","level":"INFO","msg":"handleInformTeardown: server teardown initiated","id":"1(@)"}
+{"time":"2026-12-08T00:20:07.214503336Z","level":"INFO","msg":"server: is shutting down"}
+{"time":"2026-12-08T00:20:07.214535776Z","level":"INFO","msg":"connection: closing","id":"1(@)"}
+{"time":"2026-12-08T00:20:07.214649389Z","level":"INFO","msg":"connection: closed successfully","id":"1(@)"}
+{"time":"2026-12-08T00:20:07.214628786Z","level":"INFO","msg":"processOutgoingData: finished","id":"1(@)"}
+{"time":"2026-12-08T00:20:07.214861063Z","level":"INFO","msg":"server: listener closed","addr":{"Name":"/tmp/wandb-3841094-3841304-818722166/socket","Net":"unix"}}
+{"time":"2026-12-08T00:20:08.931958628Z","level":"INFO","msg":"handleInformTeardown: server shutdown complete","id":"1(@)"}
+{"time":"2026-12-08T00:20:09.606561614Z","level":"INFO","msg":"connection: ManageConnectionData: connection closed","id":"1(@)"}
+{"time":"2026-12-08T00:20:09.606608854Z","level":"INFO","msg":"server: all connections closed"}

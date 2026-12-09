@@ -21,7 +21,9 @@ from evaluation_metrics import (
     ATTRIBUTES, METRICS, read_attributes, score_nodules, summarize_attributes,
     summarize_cases, validate_instances, voxel_metrics,
 )
-from tasks import class_ids, output_channels, predict_labels, validate_classes
+from tasks import (
+    class_ids, configured_lung_mask_key, output_channels, predict_labels, validate_classes,
+)
 
 
 MODEL_PATH = os.environ.get("MODEL_PATH", "")
@@ -111,7 +113,8 @@ def evaluation_cases(datasets_config, saved_split, root, classes, annotation_roo
                     "annotation_dir": str(annotation_root / source_split / dataset / "annotations"),
                 }
                 if classes == "lung+nodule":
-                    record["ts_mask"] = nifti_path(root / folders["ts_masks"], case_id)
+                    key = configured_lung_mask_key(folders)
+                    record[key] = nifti_path(root / folders[f"{key}s"], case_id)
                 lookup[case_id] = record
         missing = sets[split] - lookup.keys()
         if missing:

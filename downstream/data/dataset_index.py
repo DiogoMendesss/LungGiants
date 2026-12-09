@@ -1,4 +1,4 @@
-"""Index real CT/nodule/TS mask triples and create or reuse a fixed patient split."""
+"""Index real CTs and masks and create or reuse a fixed patient split."""
 
 import argparse
 import json
@@ -7,7 +7,7 @@ from pathlib import Path
 
 import yaml
 
-from tasks import CLASS_CHOICES, mask_keys
+from tasks import CLASS_CHOICES, configured_lung_mask_key, mask_keys, validate_classes
 
 
 def nifti_id(path):
@@ -46,13 +46,30 @@ def index_folder(folder):
     return files
 
 
+def index_folders(root, folders, *, kind):
+    """Merge one or more NIfTI directories without ambiguous case IDs."""
+    if isinstance(folders, str):
+        folders = [folders]
+    if not isinstance(folders, list) or not folders:
+        raise ValueError(f"{kind.capitalize()} folders must be a path or a nonempty list of paths.")
+    merged = {}
+    for folder in folders:
+        entries = index_folder(root / folder)
+        duplicates = merged.keys() & entries.keys()
+        if duplicates:
+            raise ValueError(f"Duplicate {kind} IDs across folders: {sorted(duplicates)[:10]}")
+        merged.update(entries)
+    return merged
+
+
 def collect_cases(root, datasets, classes="nodule"):
-    """Match CTs, nodule masks, and TS masks within each dataset."""
-    required_masks = mask_keys(classes)
+    """Match CTs, nodule masks, and the configured lung masks within each dataset."""
+    validate_classes(classes)
     cases = []
 
     for dataset, folders in sorted(datasets.items()):
         images = index_folder(root / folders["images"])
+        required_masks = mask_keys(classes, configured_lung_mask_key(folders))
         mask_indices = {
             key: index_folder(root / folders[f"{key}s"])
             for key in required_masks

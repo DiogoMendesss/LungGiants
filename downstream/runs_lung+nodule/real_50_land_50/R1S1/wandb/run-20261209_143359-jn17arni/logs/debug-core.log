@@ -1,0 +1,7 @@
+{"time":"2026-12-09T14:33:59.215931086Z","level":"INFO","msg":"main: starting server","port-filename":"/tmp/tmp112ifhm2/port-672511.txt","pid":672511,"detached":false,"idle-timeout":600000000000,"log-level":0,"disable-analytics":false,"shutdown-on-parent-exit":false,"enable-dcgm-profiling":false}
+{"time":"2026-12-09T14:33:59.217100781Z","level":"INFO","msg":"server: will exit if parent process dies","ppid":672511}
+{"time":"2026-12-09T14:33:59.217026807Z","level":"INFO","msg":"server: accepting connections","addr":{"Name":"/tmp/wandb-672511-672721-1187809737/socket","Net":"unix"}}
+{"time":"2026-12-09T14:33:59.272365141Z","level":"INFO","msg":"connection: ManageConnectionData: new connection created","id":"1(@)"}
+{"time":"2026-12-09T14:33:59.635895411Z","level":"INFO","msg":"handleInformInit: received","streamId":"jn17arni","id":"1(@)"}
+{"time":"2026-12-09T14:33:59.665036973Z","level":"INFO","msg":"handleInformInit: stream started","streamId":"jn17arni","id":"1(@)"}
+{"time":"2026-12-09T14:34:07.030421087Z","level":"INFO","msg":"connection: cancelling request","id":"1(@)","requestId":"vare0u2c7cra"}

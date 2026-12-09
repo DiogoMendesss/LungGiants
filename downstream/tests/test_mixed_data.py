@@ -7,7 +7,7 @@ import pytest
 import yaml
 
 from data.dataset_index import build_real_index
-from data.experiment_data import build_experiment_data, save_case_manifest, select_synthetic_ids
+from data.experiment_data import FOLDS, build_experiment_data, save_case_manifest, select_synthetic_ids
 
 
 def make_folders(root, prefix, ids):
@@ -49,14 +49,15 @@ def cohort(tmp_path):
     split_path = tmp_path / "split.json"
     index = build_real_index(config_path, split_path)
 
-    def build(real_percent=50, synthetic_percent=50, name="conditioned", classes="nodule"):
+    def build(real_percent=50, synthetic_percent=50, name="conditioned", classes="nodule",
+              *, fold=None):
         config_path.write_text(yaml.safe_dump(config))
         experiment = tmp_path / "experiment.yaml"
         experiment.write_text(yaml.safe_dump({"data": {
             "real_percent": real_percent, "synthetic_percent": synthetic_percent,
             "synthetic_dataset": name,
         }}))
-        return build_experiment_data(config_path, experiment, split_path, classes)
+        return build_experiment_data(config_path, experiment, split_path, classes, fold=fold)
 
     return tmp_path, config, index, build
 
@@ -122,6 +123,53 @@ def test_independent_uses_real_baseline_and_saves_provenance(cohort):
     save_case_manifest(manifest, result)
     saved = json.loads(manifest.read_text())
     assert saved == dict(zip(("train", "val", "test"), result))
+
+
+@pytest.mark.parametrize("name,baseline_fold", [
+    ("conditioned", "R1S2"),
+    ("independent", "R1S1"),
+])
+def test_50_50_folds_reuse_baseline_and_holdouts(cohort, name, baseline_fold):
+    _, _, index, build = cohort
+    baseline = build(name=name)
+    r1 = ids(case for case in baseline[0] if case["source"] == "real")
+    r2 = ids(index["train"]) - r1
+    old_synthetic = ids(case for case in baseline[0] if case["source"] == "synthetic")
+    mixes = {fold: build(name=name, fold=fold) for fold in FOLDS}
+    assert mixes[baseline_fold] == baseline
+
+    if name == "conditioned":
+        synthetic_halves = {"1": r1, "2": r2}
+    else:
+        s2 = ids(case for case in mixes["R1S2"][0] if case["source"] == "synthetic")
+        synthetic_halves = {"1": old_synthetic, "2": s2}
+    assert not synthetic_halves["1"] & synthetic_halves["2"]
+
+    for fold, (train, val, test) in mixes.items():
+        real = [case for case in train if case["source"] == "real"]
+        synthetic = [case for case in train if case["source"] == "synthetic"]
+        assert len(real) == len(synthetic) == 8
+        assert ids(real) == {"1": r1, "2": r2}[fold[1]]
+        assert ids(synthetic) == synthetic_halves[fold[3]]
+        assert len({case["sample_id"] for case in train}) == len(train)
+        assert not ids(train) & (ids(val) | ids(test))
+        assert (val, test) == baseline[1:]
+
+
+def test_second_independent_half_needs_enough_distinct_cases(cohort):
+    root, config, _, build = cohort
+    folder = root / config["synthetic"]["independent"]["images"]
+    for path in sorted(folder.iterdir())[15:]:
+        path.unlink()
+    build(name="independent", fold="R1S1")
+    with pytest.raises(ValueError, match="only 15 available"):
+        build(name="independent", fold="R1S2")
+
+
+@pytest.mark.parametrize("real_percent,synthetic_percent,name", [(100, 0, None), (100, 100, "conditioned")])
+def test_fold_requires_50_50_mix(cohort, real_percent, synthetic_percent, name):
+    with pytest.raises(ValueError, match="requires a 50/50"):
+        cohort[3](real_percent, synthetic_percent, name, fold="R1S1")
 
 
 def test_independent_rejects_insufficient_pool(cohort):
@@ -190,37 +238,50 @@ def test_invalid_experiments(cohort):
 
 
 @pytest.mark.parametrize("classes", ["nodule", "lung+nodule"])
-@pytest.mark.parametrize("name", ["conditioned", "independent"])
-def test_mixed_nifti_batch_loads(cohort, classes, name):
+@pytest.mark.parametrize("name,lung_key", [
+    ("conditioned", "ts_mask"), ("independent", "ts_mask"), ("independent", "lung_mask"),
+])
+def test_mixed_nifti_batch_loads(cohort, classes, name, lung_key):
     np = pytest.importorskip("numpy")
     nib = pytest.importorskip("nibabel")
     pytest.importorskip("monai")
     from monai.data import Dataset, DataLoader
     from data.transforms import build_transforms
 
-    _, _, _, build = cohort
+    _, config, _, build = cohort
+    settings = config["synthetic"][name]
+    settings["intensity_range"] = [-1000, 1000]
+    if lung_key == "lung_mask":
+        settings["images"] = [settings["images"]]
+        settings["lung_masks"] = [settings.pop("ts_masks")]
     train, _, _ = build(name=name, classes=classes)
     records = [next(case for case in train if case["source"] == source)
                for source in ("real", "synthetic")]
+    assert "intensity_range" not in records[0]
+    assert records[1]["intensity_range"] == [-1000, 1000]
     for case in records:
-        for key in ("image", "nod_mask", "ts_mask"):
+        for key in ("image", "nod_mask", "ts_mask", "lung_mask"):
             if key not in case:
                 continue
             array = np.zeros((4, 4, 4), dtype=np.float32)
             if key == "image":
-                array[:] = -500
+                array[:] = 0.25 if case["source"] == "real" else -500
             elif key == "nod_mask":
                 array[1, 1, 1] = 1  # Binary masks also work for generated cases.
             else:
-                array[:3, :3, :3] = 28
+                array[:3, :3, :3] = 1 if key == "lung_mask" else 28
             nib.save(nib.Nifti1Image(array, np.eye(4)), case[key])
     dataset = Dataset(records, build_transforms(
-        expected_shape=(4, 4, 4), classes=classes, in_min=-1000, in_max=1000,
+        expected_shape=(4, 4, 4), classes=classes,
     ))
     batch = next(iter(DataLoader(dataset, batch_size=2, num_workers=0)))
     assert batch["source"] == ["real", "synthetic"]
     assert tuple(batch["image"].shape) == (2, 1, 4, 4, 4)
+    assert (batch["image"] == .25).all()
+    assert "intensity_range" not in batch
     assert set(batch["label"].unique().tolist()) == ({0, 1} if classes == "nodule" else {0, 1, 2})
+    assert (batch["label"][0] == batch["label"][1]).all()
+    assert not batch.keys() & {"nod_mask", "ts_mask", "lung_mask"}
 
 
 @pytest.mark.parametrize("classes", ["nodule", "lung+nodule"])

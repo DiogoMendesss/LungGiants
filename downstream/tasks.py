@@ -22,9 +22,14 @@ def output_channels(classes):
     return 1 if classes == "nodule" else 3
 
 
-def mask_keys(classes):
+def configured_lung_mask_key(folders):
+    """Prefer the binary lung mask when both mask types are configured."""
+    return "lung_mask" if folders.get("lung_masks") else "ts_mask"
+
+
+def mask_keys(classes, lung_key="ts_mask"):
     validate_classes(classes)
-    return ["nod_mask"] if classes == "nodule" else ["nod_mask", "ts_mask"]
+    return ["nod_mask"] if classes == "nodule" else ["nod_mask", lung_key]
 
 
 def predict_labels(logits, classes):

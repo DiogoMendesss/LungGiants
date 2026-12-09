@@ -35,6 +35,7 @@ class NoduleDataModule(pl.LightningDataModule):
         classes="nodule",
         sharing_strategy="file_system",
         prefetch_factor=1,
+        fold=None,
     ):
         super().__init__()
         if num_workers > 0:
@@ -66,6 +67,7 @@ class NoduleDataModule(pl.LightningDataModule):
                 experiment_config=self.hparams.experiment_config,
                 split_path=self.hparams.split_path,
                 classes=self.hparams.classes,
+                fold=self.hparams.fold,
             )
 
         train_cases, val_cases, test_cases = self._case_lists
