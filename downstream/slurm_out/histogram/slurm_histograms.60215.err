@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "/nas-ctm01/homes/djmendes/LungGiants/downstream/nodule_intensity_histograms.py", line 108, in <module>
+    main()
+  File "/nas-ctm01/homes/djmendes/LungGiants/downstream/nodule_intensity_histograms.py", line 77, in main
+    raise ValueError(f"Nodule intensities must be finite and in [0, 1]: {image_path}")
+ValueError: Nodule intensities must be finite and in [0, 1]: /nas-ctm01/datasets/public/LungNodule-nifti/preprocessed/M2W/Synth/images/sample_001036.nii.gz

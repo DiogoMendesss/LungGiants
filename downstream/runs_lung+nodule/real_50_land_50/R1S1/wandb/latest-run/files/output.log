@@ -21,8 +21,46 @@ Total estimated model params size (MB): 18.804
 Modules in train mode: 141
 Modules in eval mode: 0
 Total FLOPs: 0
-Epoch 3:  93%|█████████▎| 870/932 [07:31<00:32,  1.93it/s, v_num=arni, val_loss=0.564, val_loss_nodule=1.000, val_dice_lung=0.981, val_dice_nodule=0.0577]
+Epoch 55: 100%|██████████| 932/932 [08:29<00:00,  1.83it/s, v_num=arni, val_loss=0.328, val_loss_nodule=0.615, val_dice_lung=0.984, val_dice_nodule=0.397]
                                                                           
 Metric val_loss_nodule improved. New best score: 1.031
 Metric val_loss_nodule improved by 0.020 >= min_delta = 0.001. New best score: 1.010
-Metric val_loss_nodule improved by 0.006 >= min_delta = 0.001. New best score: 1.00
+Metric val_loss_nodule improved by 0.006 >= min_delta = 0.001. New best score: 1.004
+Metric val_loss_nodule improved by 0.002 >= min_delta = 0.001. New best score: 1.002
+Metric val_loss_nodule improved by 0.007 >= min_delta = 0.001. New best score: 0.995
+Metric val_loss_nodule improved by 0.035 >= min_delta = 0.001. New best score: 0.960
+Metric val_loss_nodule improved by 0.016 >= min_delta = 0.001. New best score: 0.943
+Metric val_loss_nodule improved by 0.054 >= min_delta = 0.001. New best score: 0.890
+Metric val_loss_nodule improved by 0.089 >= min_delta = 0.001. New best score: 0.801
+Metric val_loss_nodule improved by 0.039 >= min_delta = 0.001. New best score: 0.762
+Metric val_loss_nodule improved by 0.048 >= min_delta = 0.001. New best score: 0.714
+Metric val_loss_nodule improved by 0.018 >= min_delta = 0.001. New best score: 0.697
+Metric val_loss_nodule improved by 0.033 >= min_delta = 0.001. New best score: 0.664
+Metric val_loss_nodule improved by 0.030 >= min_delta = 0.001. New best score: 0.633
+Metric val_loss_nodule improved by 0.007 >= min_delta = 0.001. New best score: 0.626
+Metric val_loss_nodule improved by 0.028 >= min_delta = 0.001. New best score: 0.598
+Metric val_loss_nodule improved by 0.006 >= min_delta = 0.001. New best score: 0.593
+Metric val_loss_nodule improved by 0.002 >= min_delta = 0.001. New best score: 0.591
+Metric val_loss_nodule improved by 0.005 >= min_delta = 0.001. New best score: 0.585
+Metric val_loss_nodule improved by 0.014 >= min_delta = 0.001. New best score: 0.572
+Monitored metric val_loss_nodule did not improve in the last 20 records. Best score: 0.572. Signaling Trainer to stop.
+Run directory: /nas-ctm01/homes/djmendes/LungGiants/downstream/runs_lung+nodule/real_50_land_50/R1S1
+Best checkpoint: /nas-ctm01/homes/djmendes/LungGiants/downstream/runs_lung+nodule/real_50_land_50/R1S1/checkpoints/epoch=029-nodule_dice=0.4408.ckpt
+Best checkpoint monitor value: metatensor(0.4408, device='cuda:0')
+
+Generating report from best checkpoint: /nas-ctm01/homes/djmendes/LungGiants/downstream/runs_lung+nodule/real_50_land_50/R1S1/checkpoints/epoch=029-nodule_dice=0.4408.ckpt
+Report: validation cases 10/104
+Report: validation cases 20/104
+Report: validation cases 30/104
+Report: validation cases 40/104
+Report: validation cases 50/104
+Report: validation cases 60/104
+Report: validation cases 70/104
+Report: validation cases 80/104
+Report: validation cases 90/104
+Report: validation cases 100/104
+Report: validation cases 104/104
+Report saved: /nas-ctm01/homes/djmendes/LungGiants/downstream/runs_lung+nodule/real_50_land_50/R1S1/report/report.png
+background (104 eligible cases): {'dice': 0.9977632284730944, 'precision': 0.997586008814664, 'recall': 0.9979416830221421}
+lung (104 eligible cases): {'dice': 0.9844217587249412, 'precision': 0.9858577573918148, 'recall': 0.9830715100116597}
+nodule (98 eligible cases): {'dice': 0.43720416082662045, 'precision': 0.5152922612086267, 'recall': 0.44646975861002364}

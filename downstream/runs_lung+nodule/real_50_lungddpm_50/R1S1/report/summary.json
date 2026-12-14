@@ -1,0 +1,221 @@
+{
+  "experiment": "real_50_lungddpm_50",
+  "classes": "lung+nodule",
+  "reported_class": "nodule",
+  "checkpoint": "/nas-ctm01/homes/djmendes/LungGiants/downstream/runs_lung+nodule/real_50_lungddpm_50/R1S1/checkpoints/epoch=029-nodule_dice=0.4158.ckpt",
+  "checkpoint_monitor": "val_dice_nodule",
+  "checkpoint_mode": "max",
+  "class_id": 2,
+  "eligible_cases": 98,
+  "excluded_empty_cases": 6,
+  "mean_metrics": {
+    "dice": 0.4208661273491139,
+    "precision": 0.48730384420011086,
+    "recall": 0.4456097439782555
+  },
+  "examples": [
+    {
+      "rank": "Best 1",
+      "patient_id": "LIDC-IDRI-0593",
+      "case_id": "LIDC-IDRI-0593",
+      "dataset": "LIDC_IDRI",
+      "dice": 0.9,
+      "precision": 0.8181818181818182,
+      "recall": 1.0,
+      "axial_slice_index_ras": 75
+    },
+    {
+      "rank": "Best 2",
+      "patient_id": "LIDC-IDRI-0732",
+      "case_id": "LIDC-IDRI-0732",
+      "dataset": "LIDC_IDRI",
+      "dice": 0.8695652173913043,
+      "precision": 0.9130434782608695,
+      "recall": 0.8300395256916996,
+      "axial_slice_index_ras": 99
+    },
+    {
+      "rank": "Worst 1",
+      "patient_id": "LNDb-0292",
+      "case_id": "LNDb-0292",
+      "dataset": "LNDb",
+      "dice": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "axial_slice_index_ras": 23
+    },
+    {
+      "rank": "Worst 2",
+      "patient_id": "LNDb-0267",
+      "case_id": "LNDb-0267",
+      "dataset": "LNDb",
+      "dice": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "axial_slice_index_ras": 79
+    }
+  ],
+  "per_class": {
+    "background": {
+      "class_id": 0,
+      "eligible_cases": 104,
+      "excluded_empty_cases": 0,
+      "mean_metrics": {
+        "dice": 0.9976476208391867,
+        "precision": 0.9975319016632711,
+        "recall": 0.997764511397066
+      },
+      "examples": [
+        {
+          "rank": "Best 1",
+          "patient_id": "LIDC-IDRI-0164",
+          "case_id": "LIDC-IDRI-0164",
+          "dataset": "LIDC_IDRI",
+          "dice": 0.998998706646907,
+          "precision": 0.9988585412446083,
+          "recall": 0.9991389113923088,
+          "axial_slice_index_ras": 0
+        },
+        {
+          "rank": "Best 2",
+          "patient_id": "LNDb-0113",
+          "case_id": "LNDb-0113",
+          "dataset": "LNDb",
+          "dice": 0.9988691859461176,
+          "precision": 0.9991043046540459,
+          "recall": 0.9986341778728858,
+          "axial_slice_index_ras": 0
+        },
+        {
+          "rank": "Worst 1",
+          "patient_id": "LNDb-0068",
+          "case_id": "LNDb-0068",
+          "dataset": "LNDb",
+          "dice": 0.9910324141056676,
+          "precision": 0.9933840412573476,
+          "recall": 0.9886918946212852,
+          "axial_slice_index_ras": 119
+        },
+        {
+          "rank": "Worst 2",
+          "patient_id": "LIDC-IDRI-0921",
+          "case_id": "LIDC-IDRI-0921",
+          "dataset": "LIDC_IDRI",
+          "dice": 0.9934847525600397,
+          "precision": 0.9894140112683562,
+          "recall": 0.9975891286979108,
+          "axial_slice_index_ras": 0
+        }
+      ]
+    },
+    "lung": {
+      "class_id": 1,
+      "eligible_cases": 104,
+      "excluded_empty_cases": 0,
+      "mean_metrics": {
+        "dice": 0.9834167305287823,
+        "precision": 0.9847117173845352,
+        "recall": 0.9822066008338541
+      },
+      "examples": [
+        {
+          "rank": "Best 1",
+          "patient_id": "LNDb-0011",
+          "case_id": "LNDb-0011",
+          "dataset": "LNDb",
+          "dice": 0.9889043824766972,
+          "precision": 0.9868453136471057,
+          "recall": 0.9909720618336336,
+          "axial_slice_index_ras": 44
+        },
+        {
+          "rank": "Best 2",
+          "patient_id": "LIDC-IDRI-0491",
+          "case_id": "LIDC-IDRI-0491",
+          "dataset": "LIDC_IDRI",
+          "dice": 0.988766310076538,
+          "precision": 0.9879974727179351,
+          "recall": 0.9895363449508182,
+          "axial_slice_index_ras": 62
+        },
+        {
+          "rank": "Worst 1",
+          "patient_id": "LNDb-0068",
+          "case_id": "LNDb-0068",
+          "dataset": "LNDb",
+          "dice": 0.9370426975654013,
+          "precision": 0.921730842976698,
+          "recall": 0.9528718689666363,
+          "axial_slice_index_ras": 73
+        },
+        {
+          "rank": "Worst 2",
+          "patient_id": "LIDC-IDRI-0166",
+          "case_id": "LIDC-IDRI-0166",
+          "dataset": "LIDC_IDRI",
+          "dice": 0.9486666798142125,
+          "precision": 0.9832806705667007,
+          "recall": 0.9164068194081013,
+          "axial_slice_index_ras": 61
+        }
+      ]
+    },
+    "nodule": {
+      "class_id": 2,
+      "eligible_cases": 98,
+      "excluded_empty_cases": 6,
+      "mean_metrics": {
+        "dice": 0.4208661273491139,
+        "precision": 0.48730384420011086,
+        "recall": 0.4456097439782555
+      },
+      "examples": [
+        {
+          "rank": "Best 1",
+          "patient_id": "LIDC-IDRI-0593",
+          "case_id": "LIDC-IDRI-0593",
+          "dataset": "LIDC_IDRI",
+          "dice": 0.9,
+          "precision": 0.8181818181818182,
+          "recall": 1.0,
+          "axial_slice_index_ras": 75
+        },
+        {
+          "rank": "Best 2",
+          "patient_id": "LIDC-IDRI-0732",
+          "case_id": "LIDC-IDRI-0732",
+          "dataset": "LIDC_IDRI",
+          "dice": 0.8695652173913043,
+          "precision": 0.9130434782608695,
+          "recall": 0.8300395256916996,
+          "axial_slice_index_ras": 99
+        },
+        {
+          "rank": "Worst 1",
+          "patient_id": "LNDb-0292",
+          "case_id": "LNDb-0292",
+          "dataset": "LNDb",
+          "dice": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "axial_slice_index_ras": 23
+        },
+        {
+          "rank": "Worst 2",
+          "patient_id": "LNDb-0267",
+          "case_id": "LNDb-0267",
+          "dataset": "LNDb",
+          "dice": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "axial_slice_index_ras": 79
+        }
+      ]
+    }
+  },
+  "prediction_rule": "argmax over class logits",
+  "prediction_threshold": null,
+  "averaging": "arithmetic mean of per-case metrics; empty GT excluded per class",
+  "precision_when_no_predicted_foreground": 0.0,
+  "lung_definition": "class 1 excludes nodule voxels"
+}

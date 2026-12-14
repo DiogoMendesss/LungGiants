@@ -1,0 +1,16 @@
+{"time":"2026-12-13T18:17:11.8659895Z","level":"INFO","msg":"main: starting server","port-filename":"/tmp/tmpgvaxdc5p/port-819871.txt","pid":819871,"detached":false,"idle-timeout":600000000000,"log-level":0,"disable-analytics":false,"shutdown-on-parent-exit":false,"enable-dcgm-profiling":false}
+{"time":"2026-12-13T18:17:11.866760195Z","level":"INFO","msg":"server: will exit if parent process dies","ppid":819871}
+{"time":"2026-12-13T18:17:11.866739888Z","level":"INFO","msg":"server: accepting connections","addr":{"Name":"/tmp/wandb-819871-820084-2849310093/socket","Net":"unix"}}
+{"time":"2026-12-13T18:17:12.047508749Z","level":"INFO","msg":"connection: ManageConnectionData: new connection created","id":"1(@)"}
+{"time":"2026-12-13T18:17:12.366170302Z","level":"INFO","msg":"handleInformInit: received","streamId":"7mopa6bb","id":"1(@)"}
+{"time":"2026-12-13T18:17:12.395539454Z","level":"INFO","msg":"handleInformInit: stream started","streamId":"7mopa6bb","id":"1(@)"}
+{"time":"2026-12-13T18:17:19.283959457Z","level":"INFO","msg":"connection: cancelling request","id":"1(@)","requestId":"okh27mkejijc"}
+{"time":"2026-12-14T05:11:55.364995859Z","level":"INFO","msg":"handleInformTeardown: server teardown initiated","id":"1(@)"}
+{"time":"2026-12-14T05:11:55.365515847Z","level":"INFO","msg":"server: is shutting down"}
+{"time":"2026-12-14T05:11:55.36559064Z","level":"INFO","msg":"connection: closing","id":"1(@)"}
+{"time":"2026-12-14T05:11:55.36566965Z","level":"INFO","msg":"connection: closed successfully","id":"1(@)"}
+{"time":"2026-12-14T05:11:55.365684074Z","level":"INFO","msg":"processOutgoingData: finished","id":"1(@)"}
+{"time":"2026-12-14T05:11:55.36591254Z","level":"INFO","msg":"server: listener closed","addr":{"Name":"/tmp/wandb-819871-820084-2849310093/socket","Net":"unix"}}
+{"time":"2026-12-14T05:11:56.863368371Z","level":"INFO","msg":"handleInformTeardown: server shutdown complete","id":"1(@)"}
+{"time":"2026-12-14T05:11:57.002644987Z","level":"INFO","msg":"connection: ManageConnectionData: connection closed","id":"1(@)"}
+{"time":"2026-12-14T05:11:57.002669882Z","level":"INFO","msg":"server: all connections closed"}

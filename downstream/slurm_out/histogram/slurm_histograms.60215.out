@@ -1,0 +1,7 @@
+Real train: 1036 cases, 318,766 nodule voxels
+Real test: 55 cases, 14,303 nodule voxels
+maisi_ct: 1036 cases, 246,187 nodule voxels
+maisi_maskct: 1036 cases, 3,064,120 nodule voxels
+land: 1036 cases, 750,806 nodule voxels
+lungddpm: 1036 cases, 318,766 nodule voxels
+m2w_rlrn: 1036 cases, 318,766 nodule voxels

@@ -1,0 +1,20 @@
+{"time":"2026-12-13T00:57:11.449576397Z","level":"INFO","msg":"main: starting server","port-filename":"/tmp/tmpc0khgcqi/port-818574.txt","pid":818574,"detached":false,"idle-timeout":600000000000,"log-level":0,"disable-analytics":false,"shutdown-on-parent-exit":false,"enable-dcgm-profiling":false}
+{"time":"2026-12-13T00:57:11.450266985Z","level":"INFO","msg":"server: will exit if parent process dies","ppid":818574}
+{"time":"2026-12-13T00:57:11.450265622Z","level":"INFO","msg":"server: accepting connections","addr":{"Name":"/tmp/wandb-818574-818784-307765507/socket","Net":"unix"}}
+{"time":"2026-12-13T00:57:11.63187474Z","level":"INFO","msg":"connection: ManageConnectionData: new connection created","id":"1(@)"}
+{"time":"2026-12-13T00:57:11.942558899Z","level":"INFO","msg":"handleInformInit: received","streamId":"7ap9zlfa","id":"1(@)"}
+{"time":"2026-12-13T00:57:11.971894816Z","level":"INFO","msg":"handleInformInit: stream started","streamId":"7ap9zlfa","id":"1(@)"}
+{"time":"2026-12-13T00:57:18.372959696Z","level":"INFO","msg":"connection: cancelling request","id":"1(@)","requestId":"qgxvp5308vm9"}
+{"time":"2026-12-13T02:12:16.641178317Z","level":"ERROR","msg":"analytics: failed to send telemetry to backend proxy","error":"failed to upload metrics: reader collect and export timeout: retry-able request failure: Post \"https://api.wandb.ai/sdk/otel/v1/metrics\": context deadline exceeded"}
+{"time":"2026-12-13T02:12:16.944580504Z","level":"ERROR","msg":"analytics: failed to send telemetry to backend proxy","error":"failed to upload metrics: reader collect and export timeout: retry-able request failure: body: {\"error\":\"rate limit exceeded: sdk telemetry rate limit exceeded\"}"}
+{"time":"2026-12-13T04:01:16.642672186Z","level":"ERROR","msg":"analytics: failed to send telemetry to backend proxy","error":"failed to upload metrics: reader collect and export timeout: retry-able request failure: Post \"https://api.wandb.ai/sdk/otel/v1/metrics\": context deadline exceeded"}
+{"time":"2026-12-13T06:46:11.67392374Z","level":"ERROR","msg":"analytics: failed to send telemetry to backend proxy","error":"failed to upload metrics: Post \"https://api.wandb.ai/sdk/otel/v1/metrics\": read tcp 10.12.11.7:33672->34.8.250.101:443: read: connection reset by peer"}
+{"time":"2026-12-13T08:54:22.855139664Z","level":"INFO","msg":"handleInformTeardown: server teardown initiated","id":"1(@)"}
+{"time":"2026-12-13T08:54:22.855488203Z","level":"INFO","msg":"connection: closing","id":"1(@)"}
+{"time":"2026-12-13T08:54:22.855593574Z","level":"INFO","msg":"server: is shutting down"}
+{"time":"2026-12-13T08:54:22.855630405Z","level":"INFO","msg":"connection: closed successfully","id":"1(@)"}
+{"time":"2026-12-13T08:54:22.855684373Z","level":"INFO","msg":"processOutgoingData: finished","id":"1(@)"}
+{"time":"2026-12-13T08:54:22.855953646Z","level":"INFO","msg":"server: listener closed","addr":{"Name":"/tmp/wandb-818574-818784-307765507/socket","Net":"unix"}}
+{"time":"2026-12-13T08:54:24.553152775Z","level":"INFO","msg":"handleInformTeardown: server shutdown complete","id":"1(@)"}
+{"time":"2026-12-13T08:54:24.692726837Z","level":"INFO","msg":"connection: ManageConnectionData: connection closed","id":"1(@)"}
+{"time":"2026-12-13T08:54:24.692761569Z","level":"INFO","msg":"server: all connections closed"}

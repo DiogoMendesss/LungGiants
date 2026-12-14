@@ -1,0 +1,19 @@
+{"time":"2026-12-12T22:09:27.255163659Z","level":"INFO","msg":"main: starting server","port-filename":"/tmp/tmp4l0uixlo/port-334117.txt","pid":334117,"detached":false,"idle-timeout":600000000000,"log-level":0,"disable-analytics":false,"shutdown-on-parent-exit":false,"enable-dcgm-profiling":false}
+{"time":"2026-12-12T22:09:27.255941564Z","level":"INFO","msg":"server: will exit if parent process dies","ppid":334117}
+{"time":"2026-12-12T22:09:27.255907253Z","level":"INFO","msg":"server: accepting connections","addr":{"Name":"/tmp/wandb-334117-334303-3918475617/socket","Net":"unix"}}
+{"time":"2026-12-12T22:09:27.328044858Z","level":"INFO","msg":"connection: ManageConnectionData: new connection created","id":"1(@)"}
+{"time":"2026-12-12T22:09:27.590074479Z","level":"INFO","msg":"handleInformInit: received","streamId":"k4oh3onv","id":"1(@)"}
+{"time":"2026-12-12T22:09:27.601199679Z","level":"INFO","msg":"handleInformInit: stream started","streamId":"k4oh3onv","id":"1(@)"}
+{"time":"2026-12-12T22:09:34.461702705Z","level":"INFO","msg":"connection: cancelling request","id":"1(@)","requestId":"gmaewzqtrwqd"}
+{"time":"2026-12-13T02:25:32.33340955Z","level":"ERROR","msg":"analytics: failed to send telemetry to backend proxy","error":"failed to upload metrics: reader collect and export timeout: retry-able request failure: body: {\"error\":\"rate limit exceeded: sdk telemetry rate limit exceeded\"}"}
+{"time":"2026-12-13T02:25:32.334376254Z","level":"ERROR","msg":"analytics: failed to send telemetry to backend proxy","error":"failed to upload metrics: reader collect and export timeout: retry-able request failure: body: {\"error\":\"rate limit exceeded: sdk telemetry rate limit exceeded\"}"}
+{"time":"2026-12-13T02:25:32.592663489Z","level":"ERROR","msg":"analytics: failed to send telemetry to backend proxy","error":"failed to upload metrics: reader collect and export timeout: retry-able request failure: body: {\"error\":\"rate limit exceeded: sdk telemetry rate limit exceeded\"}"}
+{"time":"2026-12-13T05:25:49.791066038Z","level":"INFO","msg":"handleInformTeardown: server teardown initiated","id":"1(@)"}
+{"time":"2026-12-13T05:25:49.791495673Z","level":"INFO","msg":"server: is shutting down"}
+{"time":"2026-12-13T05:25:49.791520902Z","level":"INFO","msg":"processOutgoingData: finished","id":"1(@)"}
+{"time":"2026-12-13T05:25:49.791480894Z","level":"INFO","msg":"connection: closing","id":"1(@)"}
+{"time":"2026-12-13T05:25:49.791643948Z","level":"INFO","msg":"server: listener closed","addr":{"Name":"/tmp/wandb-334117-334303-3918475617/socket","Net":"unix"}}
+{"time":"2026-12-13T05:25:49.79175116Z","level":"INFO","msg":"connection: closed successfully","id":"1(@)"}
+{"time":"2026-12-13T05:25:51.241610902Z","level":"INFO","msg":"handleInformTeardown: server shutdown complete","id":"1(@)"}
+{"time":"2026-12-13T05:25:51.387773644Z","level":"INFO","msg":"connection: ManageConnectionData: connection closed","id":"1(@)"}
+{"time":"2026-12-13T05:25:51.387816363Z","level":"INFO","msg":"server: all connections closed"}

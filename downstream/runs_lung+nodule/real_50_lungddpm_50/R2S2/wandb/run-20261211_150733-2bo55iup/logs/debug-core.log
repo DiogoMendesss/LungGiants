@@ -1,0 +1,17 @@
+{"time":"2026-12-11T15:07:32.754701387Z","level":"INFO","msg":"main: starting server","port-filename":"/tmp/tmpo9mds3z5/port-2386530.txt","pid":2386530,"detached":false,"idle-timeout":600000000000,"log-level":0,"disable-analytics":false,"shutdown-on-parent-exit":false,"enable-dcgm-profiling":false}
+{"time":"2026-12-11T15:07:32.75572429Z","level":"INFO","msg":"server: will exit if parent process dies","ppid":2386530}
+{"time":"2026-12-11T15:07:32.755707037Z","level":"INFO","msg":"server: accepting connections","addr":{"Name":"/tmp/wandb-2386530-2386740-884350344/socket","Net":"unix"}}
+{"time":"2026-12-11T15:07:32.900551411Z","level":"INFO","msg":"connection: ManageConnectionData: new connection created","id":"1(@)"}
+{"time":"2026-12-11T15:07:33.247148486Z","level":"INFO","msg":"handleInformInit: received","streamId":"2bo55iup","id":"1(@)"}
+{"time":"2026-12-11T15:07:33.276800167Z","level":"INFO","msg":"handleInformInit: stream started","streamId":"2bo55iup","id":"1(@)"}
+{"time":"2026-12-11T15:07:39.647607041Z","level":"INFO","msg":"connection: cancelling request","id":"1(@)","requestId":"7s9s98p970pi"}
+{"time":"2026-12-11T21:37:32.942262417Z","level":"ERROR","msg":"analytics: failed to send telemetry to backend proxy","error":"failed to upload metrics: Post \"https://api.wandb.ai/sdk/otel/v1/metrics\": read tcp 10.12.11.7:45992->34.8.250.101:443: read: connection reset by peer"}
+{"time":"2026-12-11T22:14:17.010557341Z","level":"INFO","msg":"handleInformTeardown: server teardown initiated","id":"1(@)"}
+{"time":"2026-12-11T22:14:17.010925151Z","level":"INFO","msg":"server: is shutting down"}
+{"time":"2026-12-11T22:14:17.010934078Z","level":"INFO","msg":"processOutgoingData: finished","id":"1(@)"}
+{"time":"2026-12-11T22:14:17.010986928Z","level":"INFO","msg":"connection: closing","id":"1(@)"}
+{"time":"2026-12-11T22:14:17.011041811Z","level":"INFO","msg":"connection: closed successfully","id":"1(@)"}
+{"time":"2026-12-11T22:14:17.011286514Z","level":"INFO","msg":"server: listener closed","addr":{"Name":"/tmp/wandb-2386530-2386740-884350344/socket","Net":"unix"}}
+{"time":"2026-12-11T22:14:18.621186791Z","level":"INFO","msg":"handleInformTeardown: server shutdown complete","id":"1(@)"}
+{"time":"2026-12-11T22:14:18.777270594Z","level":"INFO","msg":"connection: ManageConnectionData: connection closed","id":"1(@)"}
+{"time":"2026-12-11T22:14:18.777329726Z","level":"INFO","msg":"server: all connections closed"}

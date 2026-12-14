@@ -5,3 +5,13 @@
 {"time":"2026-12-09T14:33:59.635895411Z","level":"INFO","msg":"handleInformInit: received","streamId":"jn17arni","id":"1(@)"}
 {"time":"2026-12-09T14:33:59.665036973Z","level":"INFO","msg":"handleInformInit: stream started","streamId":"jn17arni","id":"1(@)"}
 {"time":"2026-12-09T14:34:07.030421087Z","level":"INFO","msg":"connection: cancelling request","id":"1(@)","requestId":"vare0u2c7cra"}
+{"time":"2026-12-09T18:26:59.318338714Z","level":"ERROR","msg":"analytics: failed to send telemetry to backend proxy","error":"failed to upload metrics: Post \"https://api.wandb.ai/sdk/otel/v1/metrics\": read tcp 10.12.11.7:47176->34.8.250.101:443: read: connection reset by peer"}
+{"time":"2026-12-09T22:31:17.671152525Z","level":"INFO","msg":"handleInformTeardown: server teardown initiated","id":"1(@)"}
+{"time":"2026-12-09T22:31:17.671520518Z","level":"INFO","msg":"connection: closing","id":"1(@)"}
+{"time":"2026-12-09T22:31:17.671568202Z","level":"INFO","msg":"server: is shutting down"}
+{"time":"2026-12-09T22:31:17.67158494Z","level":"INFO","msg":"processOutgoingData: finished","id":"1(@)"}
+{"time":"2026-12-09T22:31:17.671632249Z","level":"INFO","msg":"connection: closed successfully","id":"1(@)"}
+{"time":"2026-12-09T22:31:17.671939651Z","level":"INFO","msg":"server: listener closed","addr":{"Name":"/tmp/wandb-672511-672721-1187809737/socket","Net":"unix"}}
+{"time":"2026-12-09T22:31:19.170132919Z","level":"INFO","msg":"handleInformTeardown: server shutdown complete","id":"1(@)"}
+{"time":"2026-12-09T22:31:19.318070551Z","level":"INFO","msg":"connection: ManageConnectionData: connection closed","id":"1(@)"}
+{"time":"2026-12-09T22:31:19.318132248Z","level":"INFO","msg":"server: all connections closed"}

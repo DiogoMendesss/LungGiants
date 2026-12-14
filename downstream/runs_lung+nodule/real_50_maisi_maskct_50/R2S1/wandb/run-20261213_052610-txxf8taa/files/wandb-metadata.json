@@ -1,0 +1,82 @@
+{
+  "os": "Linux-6.8.0-147-generic-x86_64-with-glibc2.39",
+  "python": "CPython 3.11.15",
+  "startedAt": "2026-12-13T05:26:10.734934Z",
+  "args": [
+    "--experiment",
+    "configs/experiments/real_50_maisi_maskct_50.yaml",
+    "--config",
+    "configs/training.yaml",
+    "--classes",
+    "lung+nodule",
+    "--fold",
+    "R2S1"
+  ],
+  "program": "/nas-ctm01/homes/djmendes/LungGiants/downstream/train.py",
+  "codePath": "downstream/train.py",
+  "codePathLocal": "train.py",
+  "git": {
+    "remote": "https://github.com/DiogoMendesss/LungGiants.git",
+    "commit": "a5890f02afd96b0625b978598344d325fdb7fb50"
+  },
+  "email": "diogo.j.mendes@inesctec.pt",
+  "root": "runs_lung+nodule/real_50_maisi_maskct_50/R2S1",
+  "host": "04.ctm-deep-06",
+  "executable": "/nas-ctm01/homes/djmendes/.conda/envs/gen/bin/python",
+  "cpu_count": 56,
+  "cpu_count_logical": 56,
+  "gpu": "NVIDIA A100 80GB PCIe",
+  "gpu_count": 1,
+  "disk": {
+    "/": {
+      "total": "3329861308416",
+      "used": "24150970368"
+    }
+  },
+  "memory": {
+    "total": "473180213248"
+  },
+  "gpu_nvidia": [
+    {
+      "name": "NVIDIA A100 80GB PCIe",
+      "memoryTotal": "85899345920",
+      "cudaCores": 6912,
+      "architecture": "Ampere",
+      "uuid": "GPU-2d2af5f3-3fec-bdbd-7be4-effc44281dae"
+    }
+  ],
+  "cudaVersion": "13.0",
+  "slurm": {
+    "cluster_name": "(null)",
+    "conf": "/etc/slurm/slurm.conf",
+    "cpus_on_node": "56",
+    "gtids": "0",
+    "job_account": "scholar",
+    "job_cpus_per_node": "56",
+    "job_end_time": "1797286123",
+    "job_gid": "1000000",
+    "job_id": "60416",
+    "job_name": "train_real_50_maisi_maskct_50",
+    "job_nodelist": "04.ctm-deep-06",
+    "job_num_nodes": "1",
+    "job_partition": "gpu_min32gb",
+    "job_qos": "gpu_min32gb",
+    "job_start_time": "1797113323",
+    "job_uid": "1000284",
+    "job_user": "djmendes",
+    "jobid": "60416",
+    "localid": "0",
+    "nnodes": "1",
+    "nodeid": "0",
+    "nodelist": "04.ctm-deep-06",
+    "prio_process": "0",
+    "procid": "0",
+    "submit_dir": "/nas-ctm01/homes/djmendes/LungGiants/downstream",
+    "submit_host": "ctm-login-01.inesctec.pt",
+    "task_pid": "334116",
+    "tasks_per_node": "56",
+    "topology_addr": "04.ctm-deep-06",
+    "topology_addr_pattern": "node"
+  },
+  "writerId": "57yc6czu90r8yjim0i809h288a6bkezt"
+}
