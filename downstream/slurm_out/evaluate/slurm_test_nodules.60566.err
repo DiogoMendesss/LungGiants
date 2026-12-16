@@ -1,0 +1,6 @@
+/nas-ctm01/homes/djmendes/LungGiants/downstream/test.py:137: UserWarning: test/LIDC-IDRI-0717: 1 nodules have annotation/grid issues; see nodule_metrics.csv.
+  return evaluate.evaluate_split(model, cases, classes, "test", args.output_file.parent,
+/nas-ctm01/homes/djmendes/LungGiants/downstream/test.py:137: UserWarning: test/LNDb-0020: 2 nodules have annotation/grid issues; see nodule_metrics.csv.
+  return evaluate.evaluate_split(model, cases, classes, "test", args.output_file.parent,
+/nas-ctm01/homes/djmendes/LungGiants/downstream/test.py:137: UserWarning: test/LNDb-0188: 1 nodules have annotation/grid issues; see nodule_metrics.csv.
+  return evaluate.evaluate_split(model, cases, classes, "test", args.output_file.parent,

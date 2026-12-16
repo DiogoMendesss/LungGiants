@@ -1,0 +1,108 @@
+[rank: 0] Seed set to 42
+wandb: WARNING The anonymous setting has no effect and will be removed in a future version.
+wandb: [wandb.login()] Loaded credentials for https://api.wandb.ai from /nas-ctm01/homes/djmendes/.netrc.
+wandb: Currently logged in as: diogo-j-mendes (diogo-j-mendes-inesc-tec) to https://api.wandb.ai. Use `wandb login --relogin` to force relogin
+wandb: setting up run jvgmtgcj
+wandb: Tracking run with wandb version 0.30.0
+wandb: Run data is saved locally in runs_lung+nodule/real_50_m2w_rlrn_50/R1S1/wandb/run-20261214_120042-jvgmtgcj
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Syncing run real_50_m2w_rlrn_50_lung+nodule_R1S1
+wandb: ⭐️ View project at https://wandb.ai/diogo-j-mendes-inesc-tec/LungGiants
+wandb: 🚀 View run at https://wandb.ai/diogo-j-mendes-inesc-tec/LungGiants/runs/jvgmtgcj
+/nas-ctm01/homes/djmendes/.conda/envs/gen/lib/python3.11/site-packages/lightning/fabric/plugins/environments/slurm.py:204: The `srun` command is available on your system but is not used. HINT: If your intention is to run Lightning on SLURM, prepend your python command with `srun` like so: srun python train.py --experiment configs/experiments/real_50_m2 ...
+Using 16bit Automatic Mixed Precision (AMP)
+GPU available: True (cuda), used: True
+TPU available: False, using: 0 TPU cores
+💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0]
+/nas-ctm01/homes/djmendes/.conda/envs/gen/lib/python3.11/site-packages/lightning/pytorch/utilities/model_summary/model_summary.py:242: Precision 16-mixed is not supported by the model summary.  Estimated model size in MB will not be accurate. Using 32 bits instead.
+Metric val_loss_nodule improved. New best score: 1.031
+Metric val_loss_nodule improved by 0.021 >= min_delta = 0.001. New best score: 1.010
+Metric val_loss_nodule improved by 0.006 >= min_delta = 0.001. New best score: 1.004
+Metric val_loss_nodule improved by 0.003 >= min_delta = 0.001. New best score: 1.001
+Metric val_loss_nodule improved by 0.007 >= min_delta = 0.001. New best score: 0.994
+Metric val_loss_nodule improved by 0.043 >= min_delta = 0.001. New best score: 0.951
+Metric val_loss_nodule improved by 0.062 >= min_delta = 0.001. New best score: 0.889
+Metric val_loss_nodule improved by 0.018 >= min_delta = 0.001. New best score: 0.871
+Metric val_loss_nodule improved by 0.070 >= min_delta = 0.001. New best score: 0.800
+Metric val_loss_nodule improved by 0.015 >= min_delta = 0.001. New best score: 0.785
+Metric val_loss_nodule improved by 0.027 >= min_delta = 0.001. New best score: 0.758
+Metric val_loss_nodule improved by 0.031 >= min_delta = 0.001. New best score: 0.727
+Metric val_loss_nodule improved by 0.020 >= min_delta = 0.001. New best score: 0.707
+Metric val_loss_nodule improved by 0.023 >= min_delta = 0.001. New best score: 0.684
+Metric val_loss_nodule improved by 0.020 >= min_delta = 0.001. New best score: 0.663
+Metric val_loss_nodule improved by 0.009 >= min_delta = 0.001. New best score: 0.654
+Metric val_loss_nodule improved by 0.008 >= min_delta = 0.001. New best score: 0.646
+Metric val_loss_nodule improved by 0.005 >= min_delta = 0.001. New best score: 0.641
+Metric val_loss_nodule improved by 0.013 >= min_delta = 0.001. New best score: 0.628
+Metric val_loss_nodule improved by 0.002 >= min_delta = 0.001. New best score: 0.626
+Monitored metric val_loss_nodule did not improve in the last 20 records. Best score: 0.626. Signaling Trainer to stop.
+[rank: 0] Seed set to 42
+wandb: WARNING The anonymous setting has no effect and will be removed in a future version.
+wandb: [wandb.login()] Loaded credentials for https://api.wandb.ai from /nas-ctm01/homes/djmendes/.netrc.
+wandb: Currently logged in as: diogo-j-mendes (diogo-j-mendes-inesc-tec) to https://api.wandb.ai. Use `wandb login --relogin` to force relogin
+wandb: setting up run sxus21d2
+wandb: Tracking run with wandb version 0.30.0
+wandb: Run data is saved locally in runs_lung+nodule/real_50_m2w_rlrn_50/R2S1/wandb/run-20261214_192550-sxus21d2
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Syncing run real_50_m2w_rlrn_50_lung+nodule_R2S1
+wandb: ⭐️ View project at https://wandb.ai/diogo-j-mendes-inesc-tec/LungGiants
+wandb: 🚀 View run at https://wandb.ai/diogo-j-mendes-inesc-tec/LungGiants/runs/sxus21d2
+/nas-ctm01/homes/djmendes/.conda/envs/gen/lib/python3.11/site-packages/lightning/fabric/plugins/environments/slurm.py:204: The `srun` command is available on your system but is not used. HINT: If your intention is to run Lightning on SLURM, prepend your python command with `srun` like so: srun python train.py --experiment configs/experiments/real_50_m2 ...
+Using 16bit Automatic Mixed Precision (AMP)
+GPU available: True (cuda), used: True
+TPU available: False, using: 0 TPU cores
+💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0]
+/nas-ctm01/homes/djmendes/.conda/envs/gen/lib/python3.11/site-packages/lightning/pytorch/utilities/model_summary/model_summary.py:242: Precision 16-mixed is not supported by the model summary.  Estimated model size in MB will not be accurate. Using 32 bits instead.
+Metric val_loss_nodule improved. New best score: 1.032
+Metric val_loss_nodule improved by 0.021 >= min_delta = 0.001. New best score: 1.010
+Metric val_loss_nodule improved by 0.006 >= min_delta = 0.001. New best score: 1.004
+Metric val_loss_nodule improved by 0.002 >= min_delta = 0.001. New best score: 1.002
+Metric val_loss_nodule improved by 0.004 >= min_delta = 0.001. New best score: 0.998
+Metric val_loss_nodule improved by 0.008 >= min_delta = 0.001. New best score: 0.990
+Metric val_loss_nodule improved by 0.016 >= min_delta = 0.001. New best score: 0.974
+Metric val_loss_nodule improved by 0.040 >= min_delta = 0.001. New best score: 0.934
+Metric val_loss_nodule improved by 0.010 >= min_delta = 0.001. New best score: 0.923
+Metric val_loss_nodule improved by 0.104 >= min_delta = 0.001. New best score: 0.819
+Metric val_loss_nodule improved by 0.058 >= min_delta = 0.001. New best score: 0.762
+Metric val_loss_nodule improved by 0.023 >= min_delta = 0.001. New best score: 0.739
+Metric val_loss_nodule improved by 0.045 >= min_delta = 0.001. New best score: 0.694
+Metric val_loss_nodule improved by 0.023 >= min_delta = 0.001. New best score: 0.671
+Metric val_loss_nodule improved by 0.023 >= min_delta = 0.001. New best score: 0.648
+Metric val_loss_nodule improved by 0.039 >= min_delta = 0.001. New best score: 0.610
+Metric val_loss_nodule improved by 0.016 >= min_delta = 0.001. New best score: 0.593
+Monitored metric val_loss_nodule did not improve in the last 20 records. Best score: 0.593. Signaling Trainer to stop.
+[rank: 0] Seed set to 42
+wandb: WARNING The anonymous setting has no effect and will be removed in a future version.
+wandb: [wandb.login()] Loaded credentials for https://api.wandb.ai from /nas-ctm01/homes/djmendes/.netrc.
+wandb: Currently logged in as: diogo-j-mendes (diogo-j-mendes-inesc-tec) to https://api.wandb.ai. Use `wandb login --relogin` to force relogin
+wandb: setting up run 6vm79sme
+wandb: Tracking run with wandb version 0.30.0
+wandb: Run data is saved locally in runs_lung+nodule/real_50_m2w_rlrn_50/R2S2/wandb/run-20261215_033821-6vm79sme
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Syncing run real_50_m2w_rlrn_50_lung+nodule_R2S2
+wandb: ⭐️ View project at https://wandb.ai/diogo-j-mendes-inesc-tec/LungGiants
+wandb: 🚀 View run at https://wandb.ai/diogo-j-mendes-inesc-tec/LungGiants/runs/6vm79sme
+/nas-ctm01/homes/djmendes/.conda/envs/gen/lib/python3.11/site-packages/lightning/fabric/plugins/environments/slurm.py:204: The `srun` command is available on your system but is not used. HINT: If your intention is to run Lightning on SLURM, prepend your python command with `srun` like so: srun python train.py --experiment configs/experiments/real_50_m2 ...
+Using 16bit Automatic Mixed Precision (AMP)
+GPU available: True (cuda), used: True
+TPU available: False, using: 0 TPU cores
+💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0]
+/nas-ctm01/homes/djmendes/.conda/envs/gen/lib/python3.11/site-packages/lightning/pytorch/utilities/model_summary/model_summary.py:242: Precision 16-mixed is not supported by the model summary.  Estimated model size in MB will not be accurate. Using 32 bits instead.
+Metric val_loss_nodule improved. New best score: 1.032
+Metric val_loss_nodule improved by 0.021 >= min_delta = 0.001. New best score: 1.010
+Metric val_loss_nodule improved by 0.006 >= min_delta = 0.001. New best score: 1.004
+Metric val_loss_nodule improved by 0.002 >= min_delta = 0.001. New best score: 1.002
+Metric val_loss_nodule improved by 0.004 >= min_delta = 0.001. New best score: 0.998
+Metric val_loss_nodule improved by 0.033 >= min_delta = 0.001. New best score: 0.965
+Metric val_loss_nodule improved by 0.020 >= min_delta = 0.001. New best score: 0.945
+Metric val_loss_nodule improved by 0.125 >= min_delta = 0.001. New best score: 0.820
+Metric val_loss_nodule improved by 0.082 >= min_delta = 0.001. New best score: 0.739
+Metric val_loss_nodule improved by 0.044 >= min_delta = 0.001. New best score: 0.694
+Metric val_loss_nodule improved by 0.018 >= min_delta = 0.001. New best score: 0.676
+Metric val_loss_nodule improved by 0.006 >= min_delta = 0.001. New best score: 0.670
+Metric val_loss_nodule improved by 0.043 >= min_delta = 0.001. New best score: 0.627
+Metric val_loss_nodule improved by 0.014 >= min_delta = 0.001. New best score: 0.613
+Monitored metric val_loss_nodule did not improve in the last 20 records. Best score: 0.613. Signaling Trainer to stop.

@@ -21,7 +21,7 @@ Total estimated model params size (MB): 18.804
 Modules in train mode: 141
 Modules in eval mode: 0
 Total FLOPs: 0
-Epoch 47: 100%|██████████| 932/932 [08:19<00:00,  1.87it/s, v_num=epnr, val_loss=0.318, val_loss_nodule=0.593, val_dice_lung=0.984, val_dice_nodule=0.442]
+Epoch 65: 100%|██████████| 932/932 [08:20<00:00,  1.86it/s, v_num=epnr, val_loss=0.328, val_loss_nodule=0.614, val_dice_lung=0.984, val_dice_nodule=0.415]
                                                                           
 Metric val_loss_nodule improved. New best score: 1.035
 Metric val_loss_nodule improved by 0.023 >= min_delta = 0.001. New best score: 1.012
@@ -46,4 +46,25 @@ Metric val_loss_nodule improved by 0.020 >= min_delta = 0.001. New best score: 0
 Metric val_loss_nodule improved by 0.021 >= min_delta = 0.001. New best score: 0.594
 Metric val_loss_nodule improved by 0.013 >= min_delta = 0.001. New best score: 0.581
 Metric val_loss_nodule improved by 0.011 >= min_delta = 0.001. New best score: 0.570
-Metric val_loss_nodule improved by 0.001 >= min_delta = 0.001. New best score: 0.56
+Metric val_loss_nodule improved by 0.001 >= min_delta = 0.001. New best score: 0.569
+Monitored metric val_loss_nodule did not improve in the last 20 records. Best score: 0.569. Signaling Trainer to stop.
+Run directory: /nas-ctm01/homes/djmendes/LungGiants/downstream/runs_lung+nodule/real_50_maisi_m2w_rlsn_50/R2S1
+Best checkpoint: /nas-ctm01/homes/djmendes/LungGiants/downstream/runs_lung+nodule/real_50_maisi_m2w_rlsn_50/R2S1/checkpoints/epoch=046-nodule_dice=0.4559.ckpt
+Best checkpoint monitor value: metatensor(0.4559, device='cuda:0')
+
+Generating report from best checkpoint: /nas-ctm01/homes/djmendes/LungGiants/downstream/runs_lung+nodule/real_50_maisi_m2w_rlsn_50/R2S1/checkpoints/epoch=046-nodule_dice=0.4559.ckpt
+Report: validation cases 10/104
+Report: validation cases 20/104
+Report: validation cases 30/104
+Report: validation cases 40/104
+Report: validation cases 50/104
+Report: validation cases 60/104
+Report: validation cases 70/104
+Report: validation cases 80/104
+Report: validation cases 90/104
+Report: validation cases 100/104
+Report: validation cases 104/104
+Report saved: /nas-ctm01/homes/djmendes/LungGiants/downstream/runs_lung+nodule/real_50_maisi_m2w_rlsn_50/R2S1/report/report.png
+background (104 eligible cases): {'dice': 0.9976115165134404, 'precision': 0.9969703602413225, 'recall': 0.99825572780851}
+lung (104 eligible cases): {'dice': 0.9831438546529688, 'precision': 0.9875738686984602, 'recall': 0.9788997734932938}
+nodule (98 eligible cases): {'dice': 0.4532182573185392, 'precision': 0.5792420046157547, 'recall': 0.4576379961742589}

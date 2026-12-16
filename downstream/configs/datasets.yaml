@@ -81,16 +81,14 @@ synthetic:
 
   m2w_rlsn:
     conditioned_on_real: false
-    images: #TODO: convert npy to nifti
-    nod_masks:
-    ts_masks:
-      - preprocessed/train/LIDC_IDRI/ts_out
-      - preprocessed/train/LNDb/ts_out
-
-  m2w_slsn:
-    conditioned_on_real: false
     images:     preprocessed/M2W/Synth/images
     nod_masks:  preprocessed/M2W/Synth/nodmask
     lung_masks: preprocessed/M2W/Synth/lungmask
+
+  m2w_slsn:
+    conditioned_on_real: false
+    # images:     preprocessed/M2W/Synth/images
+    # nod_masks:  preprocessed/M2W/Synth/nodmask
+    # lung_masks: preprocessed/M2W/Synth/lungmask
 
   

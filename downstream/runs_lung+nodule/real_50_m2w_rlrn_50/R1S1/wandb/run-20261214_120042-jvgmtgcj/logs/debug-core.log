@@ -1,0 +1,16 @@
+{"time":"2026-12-14T12:00:42.032300007Z","level":"INFO","msg":"main: starting server","port-filename":"/tmp/tmp4u9i4pfe/port-1136590.txt","pid":1136590,"detached":false,"idle-timeout":600000000000,"log-level":0,"disable-analytics":false,"shutdown-on-parent-exit":false,"enable-dcgm-profiling":false}
+{"time":"2026-12-14T12:00:42.032962274Z","level":"INFO","msg":"server: will exit if parent process dies","ppid":1136590}
+{"time":"2026-12-14T12:00:42.032942757Z","level":"INFO","msg":"server: accepting connections","addr":{"Name":"/tmp/wandb-1136590-1136800-1885344756/socket","Net":"unix"}}
+{"time":"2026-12-14T12:00:42.216838666Z","level":"INFO","msg":"connection: ManageConnectionData: new connection created","id":"1(@)"}
+{"time":"2026-12-14T12:00:42.526232954Z","level":"INFO","msg":"handleInformInit: received","streamId":"jvgmtgcj","id":"1(@)"}
+{"time":"2026-12-14T12:00:42.553405079Z","level":"INFO","msg":"handleInformInit: stream started","streamId":"jvgmtgcj","id":"1(@)"}
+{"time":"2026-12-14T12:00:48.837450832Z","level":"INFO","msg":"connection: cancelling request","id":"1(@)","requestId":"a6gt0cmnp3ue"}
+{"time":"2026-12-14T19:25:29.226641481Z","level":"INFO","msg":"handleInformTeardown: server teardown initiated","id":"1(@)"}
+{"time":"2026-12-14T19:25:29.226911344Z","level":"INFO","msg":"server: is shutting down"}
+{"time":"2026-12-14T19:25:29.226926502Z","level":"INFO","msg":"processOutgoingData: finished","id":"1(@)"}
+{"time":"2026-12-14T19:25:29.226905442Z","level":"INFO","msg":"connection: closing","id":"1(@)"}
+{"time":"2026-12-14T19:25:29.227021108Z","level":"INFO","msg":"connection: closed successfully","id":"1(@)"}
+{"time":"2026-12-14T19:25:29.227307164Z","level":"INFO","msg":"server: listener closed","addr":{"Name":"/tmp/wandb-1136590-1136800-1885344756/socket","Net":"unix"}}
+{"time":"2026-12-14T19:25:30.611576443Z","level":"INFO","msg":"handleInformTeardown: server shutdown complete","id":"1(@)"}
+{"time":"2026-12-14T19:25:30.772716176Z","level":"INFO","msg":"connection: ManageConnectionData: connection closed","id":"1(@)"}
+{"time":"2026-12-14T19:25:30.772781861Z","level":"INFO","msg":"server: all connections closed"}

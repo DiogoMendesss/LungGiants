@@ -1,0 +1,16 @@
+{"time":"2026-12-15T12:17:07.458077104Z","level":"INFO","msg":"main: starting server","port-filename":"/tmp/tmp_s7237we/port-1138485.txt","pid":1138485,"detached":false,"idle-timeout":600000000000,"log-level":0,"disable-analytics":false,"shutdown-on-parent-exit":false,"enable-dcgm-profiling":false}
+{"time":"2026-12-15T12:17:07.45876275Z","level":"INFO","msg":"server: will exit if parent process dies","ppid":1138485}
+{"time":"2026-12-15T12:17:07.458699885Z","level":"INFO","msg":"server: accepting connections","addr":{"Name":"/tmp/wandb-1138485-1138698-124987154/socket","Net":"unix"}}
+{"time":"2026-12-15T12:17:07.640893062Z","level":"INFO","msg":"connection: ManageConnectionData: new connection created","id":"1(@)"}
+{"time":"2026-12-15T12:17:07.954861972Z","level":"INFO","msg":"handleInformInit: received","streamId":"43anonh1","id":"1(@)"}
+{"time":"2026-12-15T12:17:07.984461793Z","level":"INFO","msg":"handleInformInit: stream started","streamId":"43anonh1","id":"1(@)"}
+{"time":"2026-12-15T12:17:14.585474329Z","level":"INFO","msg":"connection: cancelling request","id":"1(@)","requestId":"q66qy9dpf8au"}
+{"time":"2026-12-15T21:47:44.732696698Z","level":"INFO","msg":"handleInformTeardown: server teardown initiated","id":"1(@)"}
+{"time":"2026-12-15T21:47:44.732874283Z","level":"INFO","msg":"server: is shutting down"}
+{"time":"2026-12-15T21:47:44.732893119Z","level":"INFO","msg":"processOutgoingData: finished","id":"1(@)"}
+{"time":"2026-12-15T21:47:44.732924006Z","level":"INFO","msg":"connection: closing","id":"1(@)"}
+{"time":"2026-12-15T21:47:44.733008797Z","level":"INFO","msg":"connection: closed successfully","id":"1(@)"}
+{"time":"2026-12-15T21:47:44.73309576Z","level":"INFO","msg":"server: listener closed","addr":{"Name":"/tmp/wandb-1138485-1138698-124987154/socket","Net":"unix"}}
+{"time":"2026-12-15T21:47:45.961838733Z","level":"INFO","msg":"handleInformTeardown: server shutdown complete","id":"1(@)"}
+{"time":"2026-12-15T21:47:46.116949259Z","level":"INFO","msg":"connection: ManageConnectionData: connection closed","id":"1(@)"}
+{"time":"2026-12-15T21:47:46.11701714Z","level":"INFO","msg":"server: all connections closed"}

@@ -1,0 +1,64 @@
+/nas-ctm01/homes/djmendes/.conda/envs/gen/lib/python3.11/site-packages/lightning/fabric/plugins/environments/slurm.py:204: The `srun` command is available on your system but is not used. HINT: If your intention is to run Lightning on SLURM, prepend your python command with `srun` like so: srun python train.py --experiment configs/experiments/real_50_m2 ...
+Using 16bit Automatic Mixed Precision (AMP)
+GPU available: True (cuda), used: True
+TPU available: False, using: 0 TPU cores
+💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0]
+/nas-ctm01/homes/djmendes/.conda/envs/gen/lib/python3.11/site-packages/lightning/pytorch/utilities/model_summary/model_summary.py:242: Precision 16-mixed is not supported by the model summary.  Estimated model size in MB will not be accurate. Using 32 bits instead.
+┏━━━┳━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━┳━━━━━━━━┳━━━━━━━┳━━━━━━━┓
+┃   ┃ Name             ┃ Type              ┃ Params ┃ Mode  ┃ FLOPs ┃
+┡━━━╇━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━╇━━━━━━━━╇━━━━━━━╇━━━━━━━┩
+│ 0 │ network          │ SegResNet         │  4.7 M │ train │     0 │
+│ 1 │ dice_loss        │ DiceLoss          │      0 │ train │     0 │
+│ 2 │ entropy_loss     │ CrossEntropyLoss  │      0 │ train │     0 │
+│ 3 │ nodule_dice_loss │ DiceLoss          │      0 │ train │     0 │
+│ 4 │ nodule_bce_loss  │ BCEWithLogitsLoss │      0 │ train │     0 │
+└───┴──────────────────┴───────────────────┴────────┴───────┴───────┘
+Trainable params: 4.7 M
+Non-trainable params: 0
+Total params: 4.7 M
+Total estimated model params size (MB): 18.804
+Modules in train mode: 141
+Modules in eval mode: 0
+Total FLOPs: 0
+Epoch 68: 100%|██████████| 932/932 [08:18<00:00,  1.87it/s, v_num=1nen, val_loss=0.312, val_loss_nodule=0.582, val_dice_lung=0.983, val_dice_nodule=0.447] 
+                                                                          
+Metric val_loss_nodule improved. New best score: 1.032
+Metric val_loss_nodule improved by 0.021 >= min_delta = 0.001. New best score: 1.011
+Metric val_loss_nodule improved by 0.007 >= min_delta = 0.001. New best score: 1.004
+Metric val_loss_nodule improved by 0.012 >= min_delta = 0.001. New best score: 0.992
+Metric val_loss_nodule improved by 0.063 >= min_delta = 0.001. New best score: 0.928
+Metric val_loss_nodule improved by 0.032 >= min_delta = 0.001. New best score: 0.897
+Metric val_loss_nodule improved by 0.053 >= min_delta = 0.001. New best score: 0.844
+Metric val_loss_nodule improved by 0.058 >= min_delta = 0.001. New best score: 0.786
+Metric val_loss_nodule improved by 0.053 >= min_delta = 0.001. New best score: 0.733
+Metric val_loss_nodule improved by 0.041 >= min_delta = 0.001. New best score: 0.693
+Metric val_loss_nodule improved by 0.019 >= min_delta = 0.001. New best score: 0.674
+Metric val_loss_nodule improved by 0.018 >= min_delta = 0.001. New best score: 0.656
+Metric val_loss_nodule improved by 0.027 >= min_delta = 0.001. New best score: 0.630
+Metric val_loss_nodule improved by 0.028 >= min_delta = 0.001. New best score: 0.602
+Metric val_loss_nodule improved by 0.011 >= min_delta = 0.001. New best score: 0.591
+Metric val_loss_nodule improved by 0.015 >= min_delta = 0.001. New best score: 0.576
+Metric val_loss_nodule improved by 0.009 >= min_delta = 0.001. New best score: 0.567
+Metric val_loss_nodule improved by 0.009 >= min_delta = 0.001. New best score: 0.558
+Monitored metric val_loss_nodule did not improve in the last 20 records. Best score: 0.558. Signaling Trainer to stop.
+Run directory: /nas-ctm01/homes/djmendes/LungGiants/downstream/runs_lung+nodule/real_50_m2w_rlsn_50/R2S2
+Best checkpoint: /nas-ctm01/homes/djmendes/LungGiants/downstream/runs_lung+nodule/real_50_m2w_rlsn_50/R2S2/checkpoints/epoch=057-nodule_dice=0.4733.ckpt
+Best checkpoint monitor value: metatensor(0.4733, device='cuda:0')
+
+Generating report from best checkpoint: /nas-ctm01/homes/djmendes/LungGiants/downstream/runs_lung+nodule/real_50_m2w_rlsn_50/R2S2/checkpoints/epoch=057-nodule_dice=0.4733.ckpt
+Report: validation cases 10/104
+Report: validation cases 20/104
+Report: validation cases 30/104
+Report: validation cases 40/104
+Report: validation cases 50/104
+Report: validation cases 60/104
+Report: validation cases 70/104
+Report: validation cases 80/104
+Report: validation cases 90/104
+Report: validation cases 100/104
+Report: validation cases 104/104
+Report saved: /nas-ctm01/homes/djmendes/LungGiants/downstream/runs_lung+nodule/real_50_m2w_rlsn_50/R2S2/report/report.png
+background (104 eligible cases): {'dice': 0.9975844778232165, 'precision': 0.9975242600677047, 'recall': 0.997647274612976}
+lung (104 eligible cases): {'dice': 0.9829567910619554, 'precision': 0.982962216624136, 'recall': 0.9831056864404649}
+nodule (98 eligible cases): {'dice': 0.4716984867777372, 'precision': 0.5632616011709484, 'recall': 0.48830667141531287}

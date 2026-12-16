@@ -1,0 +1,17 @@
+{"time":"2026-12-14T19:25:50.038449868Z","level":"INFO","msg":"main: starting server","port-filename":"/tmp/tmpy7_jr571/port-1137221.txt","pid":1137221,"detached":false,"idle-timeout":600000000000,"log-level":0,"disable-analytics":false,"shutdown-on-parent-exit":false,"enable-dcgm-profiling":false}
+{"time":"2026-12-14T19:25:50.03914869Z","level":"INFO","msg":"server: will exit if parent process dies","ppid":1137221}
+{"time":"2026-12-14T19:25:50.039130157Z","level":"INFO","msg":"server: accepting connections","addr":{"Name":"/tmp/wandb-1137221-1137431-94972531/socket","Net":"unix"}}
+{"time":"2026-12-14T19:25:50.219612185Z","level":"INFO","msg":"connection: ManageConnectionData: new connection created","id":"1(@)"}
+{"time":"2026-12-14T19:25:50.533033778Z","level":"INFO","msg":"handleInformInit: received","streamId":"sxus21d2","id":"1(@)"}
+{"time":"2026-12-14T19:25:50.54735023Z","level":"INFO","msg":"handleInformInit: stream started","streamId":"sxus21d2","id":"1(@)"}
+{"time":"2026-12-14T19:25:56.877374578Z","level":"INFO","msg":"connection: cancelling request","id":"1(@)","requestId":"kg0a7pn1spsl"}
+{"time":"2026-12-15T02:47:55.535450685Z","level":"ERROR","msg":"analytics: failed to send telemetry to backend proxy","error":"failed to upload metrics: reader collect and export timeout: retry-able request failure: Post \"https://api.wandb.ai/sdk/otel/v1/metrics\": context deadline exceeded"}
+{"time":"2026-12-15T03:37:58.866008029Z","level":"INFO","msg":"handleInformTeardown: server teardown initiated","id":"1(@)"}
+{"time":"2026-12-15T03:37:58.866249339Z","level":"INFO","msg":"server: is shutting down"}
+{"time":"2026-12-15T03:37:58.866284045Z","level":"INFO","msg":"processOutgoingData: finished","id":"1(@)"}
+{"time":"2026-12-15T03:37:58.866316449Z","level":"INFO","msg":"connection: closing","id":"1(@)"}
+{"time":"2026-12-15T03:37:58.866414836Z","level":"INFO","msg":"server: listener closed","addr":{"Name":"/tmp/wandb-1137221-1137431-94972531/socket","Net":"unix"}}
+{"time":"2026-12-15T03:37:58.866541742Z","level":"INFO","msg":"connection: closed successfully","id":"1(@)"}
+{"time":"2026-12-15T03:38:00.346358634Z","level":"INFO","msg":"handleInformTeardown: server shutdown complete","id":"1(@)"}
+{"time":"2026-12-15T03:38:00.500988383Z","level":"INFO","msg":"connection: ManageConnectionData: connection closed","id":"1(@)"}
+{"time":"2026-12-15T03:38:00.501084419Z","level":"INFO","msg":"server: all connections closed"}

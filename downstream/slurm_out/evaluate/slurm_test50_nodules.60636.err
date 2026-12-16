@@ -1,0 +1,8 @@
+usage: test.py [-h] [--data {50,100,both} [{50,100,both} ...]]
+               [--split {R1S1,R1S2,R2S1,R2S2} [{R1S1,R1S2,R2S1,R2S2} ...]]
+               [--dataset DATASET [DATASET ...]] [--runs-dir RUNS_DIR]
+               [--output-file OUTPUT_FILE] [--overwrite OVERWRITE]
+               [--data-root DATA_ROOT] [--annotations-root ANNOTATIONS_ROOT]
+               [--device DEVICE]
+               [--precision {auto,32-true,16-mixed,bf16-mixed}]
+test.py: error: --dataset names may contain letters, numbers, underscores, and hyphens.
